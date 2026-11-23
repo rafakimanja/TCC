@@ -1,0 +1,22 @@
+# Arquivos auxiliares do LaTeX e do latexmk
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex.gz(busy)
+
+# Bibliografia e índice gerados na compilação
+*.bbl
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+
+# PDF gerado pelo documento principal
+/abntex2-modelo-ifrs-osorio-ads-tcc.pdf

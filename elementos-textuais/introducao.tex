@@ -4,40 +4,34 @@
 \chapter{Introdução}
 % ----------------------------------------------------------
 
-Este documento e seu código-fonte são exemplos de referência de uso da classe
-\textsf{abntex2} e do pacote \textsf{abntex2cite}. O documento 
-exemplifica a elaboração de trabalho acadêmico (tese, dissertação e outros do
-gênero) produzido conforme a ABNT NBR 14724:2011 \emph{Informação e documentação
-- Trabalhos acadêmicos - Apresentação}.
+O avanço das tecnologias digitais têm transformado a maneira como as pessoas acessam 
+informações e se comunicam com instituições. Nesse contexto, o desenvolvimento de 
+soluções tecnológicas pode contribuir para aproximar organizações e comunidades, 
+facilitando o compartilhamento de informações e a identificação de necessidades.
 
-A expressão ``Modelo Canônico'' é utilizada para indicar que \abnTeX\ não é
-modelo específico de nenhuma universidade ou instituição, mas que implementa tão
-somente os requisitos das normas da ABNT. Uma lista completa das normas
-observadas pelo \abnTeX\ é apresentada em \citeonline{abntex2classe}.
+A curricularização da extensão na educação superior busca integrar a formação acadêmica 
+às necessidades da sociedade. Nesse sentido, a Lei nº 13.005/2014, que aprovou o 
+Plano Nacional de Educação (PNE), estabeleceu, por meio da estratégia 12.7, a previsão 
+de destinar, no mínimo, 10\% dos créditos curriculares da graduação a programas e projetos 
+de extensão universitária \cite{brasil2014pne}. Posteriormente, a Resolução CNE/CES nº 7/2018 
+estabeleceu as diretrizes para a extensão na educação superior, determinando que essas 
+atividades componham, no mínimo, 10\% da carga horária curricular dos cursos de graduação \cite{brasil2018extensao}. 
 
-Sinta-se convidado a participar do projeto \abnTeX! Acesse o site do projeto em
-\url{http://www.abntex.net.br/}. Também fique livre para conhecer,
-estudar, alterar e redistribuir o trabalho do \abnTeX, desde que os arquivos
-modificados tenham seus nomes alterados e que os créditos sejam dados aos
-autores originais, nos termos da ``The \LaTeX\ Project Public
-License''\footnote{\url{http://www.latex-project.org/lppl.txt}}.
+A Fábrica de Software Acadêmica (FSwA) do Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS),
+é um dos habitats de inovação do campus Osório, e foi criada tendo como um de seus objetivos, servir como espaço de práticas extensionistas.
+Busca analisar problemas da comunidade e contribuir para o desenvolvimento de soluções tecnológicas. 
+A iniciativa visa aproximar a academia e a sociedade, na medida em que desenvolve soluções tecnológicas para 
+problemas reais apresentados pela comunidade da região do Litoral Norte \cite{costaBorges2025}.  
+Dentre os projetos desenvolvidos na FSwA se encontra o Nexus Tech.
 
-Encorajamos que sejam realizadas customizações específicas deste exemplo para
-universidades e outras instituições --- como capas, folha de aprovação, etc.
-Porém, recomendamos que ao invés de se alterar diretamente os arquivos do
-\abnTeX, distribua-se arquivos com as respectivas customizações.
-Isso permite que futuras versões do \abnTeX~não se tornem automaticamente
-incompatíveis com as customizações promovidas. Consulte
-\citeonline{abntex2-wiki-como-customizar} par mais informações.
+A proposta do Nexus Tech surgiu a partir de uma demanda apresentada por um professor do campus Osório, 
+no contexto de uma pesquisa sobre práticas de inovação e empreendedorismo em ambientes acadêmicos de desenvolvimento de software. 
+Inicialmente, a plataforma foi concebida como uma “prateleira de demandas”, com o propósito de aproximar pessoas, empresas e 
+outras instituições da comunidade acadêmica. Essas demandas poderiam ser analisadas e transformadas em projetos educacionais 
+ou em ações de ensino, pesquisa e extensão \cite{costaBorges2025}. 
 
-Este documento deve ser utilizado como complemento dos manuais do \abnTeX\ 
-\cite{abntex2classe,abntex2cite,abntex2cite-alf} e da classe \textsf{memoir}
-\cite{memoir}. 
-
-Esperamos, sinceramente, que o \abnTeX\ aprimore a qualidade do trabalho que
-você produzirá, de modo que o principal esforço seja concentrado no principal:
-na contribuição científica.
-
-Equipe \abnTeX 
-
-Lauro César Araujo
+O foco deste trabalho concentra-se na implementação de funcionalidades de \textit{back-end} por meio de uma API ao aplicativo do Nexus Tech.
+Entre as funcionalidades desenvolvidas estão a persistência de dados, a autenticação por meio de serviços do Google e a recomendação de demandas. 
+Para apoiar essa conexão, o sistema utiliza \textit{embeddings}, uma técnica de representações numéricas de dados, e busca semântica 
+na comparação das informações das demandas com os perfis dos docentes. Espera-se que o projeto contribua para fortalecer a relação entre a instituição e a comunidade, além de criar oportunidades para que 
+estudantes e docentes apliquem seus conhecimentos em necessidades reais.
