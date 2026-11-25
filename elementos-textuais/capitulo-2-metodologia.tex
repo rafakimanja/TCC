@@ -1,10 +1,68 @@
 \chapter{Metodologia}
 % ---
-Este é um capítulo exemplo com texto gerado aleatóriamente.
-% ---
-\section{Aliquam vestibulum fringilla lorem}
-% ---
+O Nexus Tech já estava em desenvolvimento no início deste trabalho. Até então, 
+haviam sido definidos os requisitos e elaborados documentos técnicos, incluindo casos de uso 
+e histórias de usuário. Também já existia uma versão inicial do aplicativo, com a interface 
+concluída e as funcionalidades necessárias definidas. Esses materiais serviram 
+de base para a continuidade do projeto e para o desenvolvimento das funcionalidades 
+abordadas neste trabalho. 
 
-\lipsum[1]
+Dentre todos os materiais disponíveis, algumas Histórias de Usuário já existentes foram 
+utilizadas para definir as funcionalidades da API, por serem funcionalidades que 
+fariam sentido serem implementadas.
 
-\lipsum[2-3]
+(adicionar hitorias de usuarios)
+
+O aplicativo já possuía uma implementação em \textit{Dart}\footnote{https://dart.dev/overview} e 
+\textit{Flutter}\footnote{https://docs.flutter.dev/ }, que permitia testar interações e funcionalidades.
+Nessa versão inicial do sistema, utilizou-se o \textit{Firebase}\footnote{ https://firebase.google.com/docs} 
+como plataforma de serviços \textit{back-end}. Nesta fase, a interface do 
+aplicativo já se encontrava concluída e suas funcionalidades, já estavam decididas 
+sobre o que era necessário em ter.
+
+% ---
+\section{Organização e Desenvolvimento}
+O desenvolvimento foi organizado com base em práticas ágeis, inspiradas no Scrum. 
+Essa abordagem organiza o desenvolvimento em ciclos de trabalho e utiliza um \textit{backlog} para 
+registrar as atividades do projeto \cite{conceicaoSilveiraAgeis}. No Nexus Tech, os ciclos 
+tiveram duração de 14 dias e priorizaram tarefas essenciais para o andamento das etapas 
+seguintes.
+
+Para acompanhar visualmente as atividades, utilizou-se um quadro Kanban. 
+Conforme discutido por Conceição e Silveira \cite{conceicaoSilveiraAgeis}, essa abordagem permite visualizar 
+o fluxo de trabalho. No projeto, o quadro foi organizado em quatro etapas: planejamento, 
+desenvolvimento, revisão e entrega.
+
+(adicionar imagem do kanban)
+
+As atividades necessárias referentes à construção da API foram registradas em um \textit{backlog}. 
+Cada tarefa continha título, descrição, prazo e uma etiqueta de identificação que caracterizava
+a sua prioridade, vermelho para prioridade alta, amarelo para prioridade média e verde para 
+prioridade baixa.
+
+As tarefas cujo desenvolvimento era necessário para o andamento de outras atividades foram 
+classificadas como de prioridade alta, a exemplo do módulo de login e autenticação. 
+As tarefas essenciais que não impediam a execução das demais receberam prioridade média, 
+como o módulo de notificações. Por fim, as atividades não essenciais ao funcionamento 
+da API foram classificadas como de prioridade baixa, como a elaboração de sua documentação.
+
+Tarefas de maior prioridade foram desenvolvidas primeiro, de modo a reduzir atrasos nas 
+atividades que dependiam de sua conclusão. Após o desenvolvimento, cada tarefa passou por um 
+processo de revisão, na qual eram realizados testes funcionais, para verificar se os 
+resultados obtidos correspondiam aos esperados. Para as tarefas prioritárias, também foram 
+utilizados testes automatizados, com o objetivo de verificar a consistência das respostas 
+apresentadas pela API.
+
+Após o desenvolvimento da API, iniciou-se a etapa de testes com usuários. 
+Para disponibilizar a solução, a API foi hospedada em uma VPS, servidor 
+privado, enquanto o aplicativo desenvolvido em \textit{Flutter} foi disponibilizado 
+como uma página web. Por meio da interface, os usuários tem acesso ao sistema e utilizam
+as funcionalidades implementadas.
+
+Para a avaliação do sistema, foram selecionados participantes que representam os diferentes 
+perfis de usuário, incluindo uma pessoa de cada tipo de demandante e [quantidade] professores. 
+Após utilizarem o sistema, os participantes responderam a um formulário com perguntas 
+sobre sua experiência de uso. O questionário aplicado está apresentado no Apêndice~\ref{ap:questionario}, 
+e as respostas foram analisadas para identificar dificuldades e possíveis melhorias nas 
+funcionalidades disponibilizadas.
+% ---
