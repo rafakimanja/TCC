@@ -1,87 +1,93 @@
-%% abtex2-modelo-include-comandos.tex, v-1.9.6 laurocesar
-%% Copyright 2012-2016 by abnTeX2 group at http://www.abntex.net.br/ 
-%%
-%% This work may be distributed and/or modified under the
-%% conditions of the LaTeX Project Public License, either version 1.3
-%% of this license or (at your option) any later version.
-%% The latest version of this license is in
-%%   http://www.latex-project.org/lppl.txt
-%% and version 1.3 or later is part of all distributions of LaTeX
-%% version 2005/12/01 or later.
-%%
-%% This work has the LPPL maintenance status `maintained'.
-%% 
-%% The Current Maintainer of this work is the abnTeX2 team, led
-%% by Lauro César Araujo. Further information are available on 
-%% http://www.abntex.net.br/
-%%
-%% This work consists of the files abntex2-modelo-include-comandos.tex
-%% and abntex2-modelo-img-marca.pdf
-%%
 
-% ---
-% Este capítulo, utilizado por diferentes exemplos do abnTeX2, ilustra o uso de
-% comandos do abnTeX2 e de LaTeX.
-% ---
  
 \chapter{Referencial Teórico}\label{cap_exemplos}
 
-Este capítulo contém exemplos de comandos que podem ser usados para inserir diversos elementos no texto.
-
 % ---
-\section{Codificação dos arquivos: UTF8}
+\section{API}
 % ---
 
-A codificação de todos os arquivos do \abnTeX\ é \texttt{UTF8}. É necessário que
-você utilize a mesma codificação nos documentos que escrever, inclusive nos
-arquivos de base bibliográficas |.bib|.
+\textit{Application Programming Interface}, ou Interface de Programação de Aplicações, 
+permite realizar a integração entre sistemas, disponibilizando dados e serviços 
+para que uma aplicação cliente possa utilizá-los. Para isso, suas funcionalidades 
+e os dados de entrada e saída devem ser especificados de forma clara \cite{silva2019}.
 
 % ---
-\section{Citações diretas}
-\label{sec-citacao}
+\section{Organização Arquitetural}
+
+A API foi desenvolvida utilizando uma arquitetura modular em camadas, 
+na qual as funcionalidades são agrupadas de acordo com suas responsabilidades. 
+As rotas direcionam as requisições aos \textit{handlers}, responsáveis por receber as solicitações 
+e retornar as respostas. Os serviços coordenam as operações e as regras da aplicação, 
+enquanto os repositórios realizam o acesso aos dados armazenados. Além disso, os modelos 
+definem a estrutura das informações utilizadas pelo sistema. Essa organização contribui 
+para a separação de responsabilidades e facilita a manutenção do código.
+
+(imagem da arquitetura)
+\section{JWT}
 % ---
 
-\index{citações!diretas}Utilize o ambiente \texttt{citacao} para incluir
-citações diretas com mais de três linhas:
-
-\begin{citacao}
-As citações diretas, no texto, com mais de três linhas, devem ser
-destacadas com recuo de 4 cm da margem esquerda, com letra menor que a do texto
-utilizado e sem as aspas. No caso de documentos datilografados, deve-se
-observar apenas o recuo \cite[5.3]{NBR10520:2002}.
-\end{citacao}
-
-Use o ambiente assim:
-
-\begin{verbatim}
-\begin{citacao}
-As citações diretas, no texto, com mais de três linhas [...] deve-se observar
-apenas o recuo \cite[5.3]{NBR10520:2002}.
-\end{citacao}
-\end{verbatim}
-
-O ambiente \texttt{citacao} pode receber como parâmetro opcional um nome de
-idioma previamente carregado nas opções da classe (\autoref{sec-hifenizacao}). Nesse
-caso, o texto da citação é automaticamente escrito em itálico e a hifenização é
-ajustada para o idioma selecionado na opção do ambiente. Por exemplo:
-
-\begin{verbatim}
-\begin{citacao}[english]
-Text in English language in italic with correct hyphenation.
-\end{citacao}
-\end{verbatim}
-
-Tem como resultado:
-
-\begin{citacao}[english]
-Text in English language in italic with correct hyphenation.
-\end{citacao}
-
-\index{citações!simples}Citações simples, com até três linhas, devem ser
-incluídas com aspas. Observe que em \LaTeX as aspas iniciais são diferentes das
-finais: ``Amor é fogo que arde sem se ver''.
+\textit{JSON Web Token} (JWT) é um formato que representa informações, chamadas \textit{claims}, em uma estrutura JSON. 
+É utilizado para transmitir informações entre partes, empregando mecanismos de assinatura 
+ou criptografia. \cite{jones2015}. Foi utilizado tokens JWT para validar 
+usuários autenticados durante as requisições na API.
 
 % ---
+
+\section{Sistema de Recomendação}
+% ---
+
+Sistemas de recomendação são utilizados para auxiliar os usuários na identificação de itens que possam 
+ser relevantes aos seus interesses. Para produzir essas recomendações, podem ser considerados diferentes 
+critérios relacionados aos usuários e aos itens disponíveis \cite{jesus2017}.
+
+No Nexus Tech, a recomendação tem como objetivo apresentar aos professores demandas relacionadas 
+às suas áreas técnicas e de interesse. Para estabelecer essa relação, foi adotada uma abordagem baseada 
+em busca semântica, que considera o significado e o contexto das informações, permitindo identificar 
+conteúdos relacionados mesmo quando não apresentam exatamente os mesmos termos \cite{elastic2023}.
+
+Uma das formas de realizar essa comparação é por meio de \textit{embeddings}, representações numéricas de dados 
+como palavras, frases ou documentos, em forma de vetores, que podem expressar relações semânticas. Essas representações 
+permitem comparar informações textuais em tarefas de busca e recomendação \cite{ribeiro2025}. 
+
+No sistema desenvolvido, o modelo de \textit{Large Language Model} (LLM), ou Modelo de Linguagem Grande, \textit{mxbai-embed-large} 
+é utilizado para transformar os textos das demandas e das áreas dos professores em vetores \cite{mixedbreadEmbedLarge}. 
+Após a geração dos vetores, é necessário compará-los para identificar a proximidade entre as informações 
+representadas. Para essa finalidade, pode ser utilizada a similaridade do cosseno, uma medida que 
+compara dois vetores por meio do cosseno do ângulo formado entre eles. Quanto mais próximo de 1 for o 
+resultado, mais semelhantes serão suas direções; valores próximos de 0 indicam menor proximidade 
+entre as representações \cite{soares2017}.
+
+(adicionar a equação)
+% ---
+\section{Trabalhos Correlatos}
+% ---
+
+Ao realizar a pesquisa por trabalhos correlatos, foi utilizado a busca através de palavras-chave
+em repositórios de trabalhos acadêmicos. As seguintes palavras-chave foram utilizadas: 
+\textbf{busca semântica}, \textbf{sistemas de recomendação}, \textbf{\textit{embedding}}. Entretanto, se obteve uma grande quantidade 
+de trabalhos retornados pela busca que não apresentavam alguma relação com este trabalho, 
+então, foi adicionado a palavra-chave \textbf{API}, juntamente com as demais, a fim de obter uma melhor 
+filtragem dos trabalhos.
+
+\cite{heidemann2023} apresenta o desenvolvimento de uma API REST para sistemas de recomendação. 
+A API permite que sistemas web registrem informações e solicitem recomendações para seus usuários. 
+Para avaliar a proposta, foi desenvolvido um protótipo de recomendação de filmes, utilizando o conjunto 
+de dados MovieLens. A ideia trazida pelo autor neste trabalho, é uma API que poderia atender diferentes 
+sistemas, além de usar um \textit{framework}, um conjunto de ferramentas prontas, para realizar as recomendações.
+
+\cite{ferreira2023} apresenta o desenvolvimento de um sistema de recomendação para trabalhos acadêmicos. 
+O sistema utiliza dissertações e teses do Programa de Pós-Graduação em Engenharia Elétrica e de 
+Computação da Universidade Federal do Rio Grande do Norte (UFRN). Os dados foram coletados 
+do repositório da universidade por meio de web scraping e através de técnicas de \textit{embedding}, 
+são realizadas as recomendações. O autor decidiu por utilizar a API da OpenAI para a geração dos 
+\textit{embeddings} através do modelo \textit{text-embedding-ada-002}, modelo este que cobra uma taxa por token utilizado.
+
+\cite{rosa2023} apresenta o desenvolvimento de um sistema para auxiliar no registro e no controle de 
+atividades de extensão dos cursos de graduação da Faculdade de Computação da Universidade Federal 
+de Uberlândia (UFU). O trabalho descreve a construção do sistema, apresentando a arquitetura, 
+as tecnologias e a metodologia utilizadas, sem a implementação de um sistema dedicado
+a recomendar demandas.
+
 \section{Notas de rodapé}
 % ---
 
@@ -99,62 +105,6 @@ dividi-los no corpo do texto.}.
 
 
 % ---
-\section{Tabelas}
-% ---
-
-\index{tabelas}A \autoref{tab-nivinv} é um exemplo de tabela construída em
-\LaTeX.
-
-\begin{table}[htb]
-\ABNTEXfontereduzida
-\caption[Níveis de investigação]{Níveis de investigação.}
-\label{tab-nivinv}
-\begin{tabular}{p{2.6cm}|p{6.0cm}|p{2.25cm}|p{3.40cm}}
-  %\hline
-   \textbf{Nível de Investigação} & \textbf{Insumos}  & \textbf{Sistemas de Investigação}  & \textbf{Produtos}  \\
-    \hline
-    Meta-nível & Filosofia\index{filosofia} da Ciência  & Epistemologia &
-    Paradigma  \\
-    \hline
-    Nível do objeto & Paradigmas do metanível e evidências do nível inferior &
-    Ciência  & Teorias e modelos \\
-    \hline
-    Nível inferior & Modelos e métodos do nível do objeto e problemas do nível inferior & Prática & Solução de problemas  \\
-   % \hline
-\end{tabular}
-\legend{Fonte: \citeonline{van86}}
-\end{table}
-
-Já a \autoref{tabela-ibge} apresenta uma tabela criada conforme o padrão do
-\citeonline{ibge1993} requerido pelas normas da ABNT para documentos técnicos e
-acadêmicos.
-
-\begin{table}[htb]
-\IBGEtab{%
-  \caption{Um Exemplo de tabela alinhada que pode ser longa
-  ou curta, conforme padrão IBGE.}%
-  \label{tabela-ibge}
-}{%
-  \begin{tabular}{ccc}
-  \toprule
-   Nome & Nascimento & Documento \\
-  \midrule \midrule
-   Maria da Silva & 11/11/1111 & 111.111.111-11 \\
-  \midrule 
-   João Souza & 11/11/2111 & 211.111.111-11 \\
-  \midrule 
-   Laura Vicuña & 05/04/1891 & 3111.111.111-11 \\
-  \bottomrule
-\end{tabular}%
-}{%
-  \fonte{Produzido pelos autores.}%
-  \nota{Esta é uma nota, que diz que os dados são baseados na
-  regressão linear.}%
-  \nota[Anotações]{Uma anotação adicional, que pode ser seguida de várias
-  outras.}%
-  }
-\end{table}
-
 
 % ---
 \section{Figuras}
@@ -451,276 +401,3 @@ comandos, que devem ser digitados no \emph{Prompt de Comandos} do Windows ou no
    pdflatex ARQUIVO_PRINCIPAL.tex
    pdflatex ARQUIVO_PRINCIPAL.tex
 \end{verbatim}
-
-% ---
-\section{Remissões internas}
-% ---
-
-Ao nomear a \autoref{tab-nivinv} e a \autoref{fig_circulo}, apresentamos um
-exemplo de remissão interna, que também pode ser feita quando indicamos o
-\autoref{cap_exemplos}, que tem o nome \emph{\nameref{cap_exemplos}}. O número
-do capítulo indicado é \ref{cap_exemplos}, que se inicia à
-\autopageref{cap_exemplos}\footnote{O número da página de uma remissão pode ser
-obtida também assim:
-\pageref{cap_exemplos}.}.
-Veja a \autoref{sec-divisoes} para outros exemplos de remissões internas entre
-seções, subseções e subsubseções.
-
-O código usado para produzir o texto desta seção é:
-
-\begin{verbatim}
-Ao nomear a \autoref{tab-nivinv} e a \autoref{fig_circulo}, apresentamos um
-exemplo de remissão interna, que também pode ser feita quando indicamos o
-\autoref{cap_exemplos}, que tem o nome \emph{\nameref{cap_exemplos}}. O número
-do capítulo indicado é \ref{cap_exemplos}, que se inicia à
-\autopageref{cap_exemplos}\footnote{O número da página de uma remissão pode ser
-obtida também assim:
-\pageref{cap_exemplos}.}.
-Veja a \autoref{sec-divisoes} para outros exemplos de remissões internas entre
-seções, subseções e subsubseções.
-\end{verbatim}
-
-% ---
-\section{Divisões do documento: seção}\label{sec-divisoes}
-% ---
-
-Esta seção testa o uso de divisões de documentos. Esta é a
-\autoref{sec-divisoes}. Veja a \autoref{sec-divisoes-subsection}.
-
-\subsection{Divisões do documento: subseção}\label{sec-divisoes-subsection}
-
-Isto é uma subseção. Veja a \autoref{sec-divisoes-subsubsection}, que é uma
-\texttt{subsubsection} do \LaTeX, mas é impressa chamada de ``subseção'' porque
-no Português não temos a palavra ``subsubseção''.
-
-\subsubsection{Divisões do documento: subsubseção}
-\label{sec-divisoes-subsubsection}
-
-Isto é uma subsubseção.
-
-\subsubsection{Divisões do documento: subsubseção}
-
-Isto é outra subsubseção.
-
-\subsection{Divisões do documento: subseção}\label{sec-exemplo-subsec}
-
-Isto é uma subseção.
-
-\subsubsection{Divisões do documento: subsubseção}
-
-Isto é mais uma subsubseção da \autoref{sec-exemplo-subsec}.
-
-
-\subsubsubsection{Esta é uma subseção de quinto
-nível}\label{sec-exemplo-subsubsubsection}
-
-Esta é uma seção de quinto nível. Ela é produzida com o seguinte comando:
-
-\begin{verbatim}
-\subsubsubsection{Esta é uma subseção de quinto
-nível}\label{sec-exemplo-subsubsubsection}
-\end{verbatim}
-
-\subsubsubsection{Esta é outra subseção de quinto nível}\label{sec-exemplo-subsubsubsection-outro}
-
-Esta é outra seção de quinto nível.
-
-
-\paragraph{Este é um parágrafo numerado}\label{sec-exemplo-paragrafo}
-
-Este é um exemplo de parágrafo nomeado. Ele é produzida com o comando de
-parágrafo:
-
-\begin{verbatim}
-\paragraph{Este é um parágrafo nomeado}\label{sec-exemplo-paragrafo}
-\end{verbatim}
-
-A numeração entre parágrafos numeradaos e subsubsubseções são contínuas.
-
-\paragraph{Esta é outro parágrafo numerado}\label{sec-exemplo-paragrafo-outro}
-
-Esta é outro parágrafo nomeado.
-
-% ---
-\section{Este é um exemplo de nome de seção longo. Ele deve estar
-alinhado à esquerda e a segunda e demais linhas devem iniciar logo abaixo da
-primeira palavra da primeira linha}
-% ---
-
-Isso atende à norma \citeonline[seções de 5.2.2 a 5.2.4]{NBR14724:2011} 
- e \citeonline[seções de 3.1 a 3.8]{NBR6024:2012}.
-
-% ---
-\section{Diferentes idiomas e hifenizações}
-\label{sec-hifenizacao}
-% ---
-
-Para usar hifenizações de diferentes idiomas, inclua nas opções do documento o
-nome dos idiomas que o seu texto contém. Por exemplo (para melhor
-visualização, as opções foram quebras em diferentes linhas):
-
-\begin{verbatim}
-\documentclass[
-	12pt,
-	openright,
-	twoside,
-	a4paper,
-	english,
-	french,
-	spanish,
-	brazil
-	]{abntex2}
-\end{verbatim}
-
-O idioma português-brasileiro (\texttt{brazil}) é incluído automaticamente pela
-classe \textsf{abntex2}. Porém, mesmo assim a opção \texttt{brazil} deve ser
-informada como a última opção da classe para que todos os pacotes reconheçam o
-idioma. Vale ressaltar que a última opção de idioma é a utilizada por padrão no
-documento. Desse modo, caso deseje escrever um texto em inglês que tenha
-citações em português e em francês, você deveria usar o preâmbulo como abaixo:
-
-\begin{verbatim}
-\documentclass[
-	12pt,
-	openright,
-	twoside,
-	a4paper,
-	french,
-	brazil,
-	english
-	]{abntex2}
-\end{verbatim}
-
-A lista completa de idiomas suportados, bem como outras opções de hifenização,
-estão disponíveis em \citeonline[p.~5-6]{babel}.
-
-Exemplo de hifenização em inglês\footnote{Extraído de:
-\url{http://en.wikibooks.org/wiki/LaTeX/Internationalization}}:
-
-\begin{otherlanguage*}{english}
-\textit{Text in English language. This environment switches all language-related
-definitions, like the language specific names for figures, tables etc. to the other
-language. The starred version of this environment typesets the main text
-according to the rules of the other language, but keeps the language specific
-string for ancillary things like figures, in the main language of the document.
-The environment hyphenrules switches only the hyphenation patterns used; it can
-also be used to disallow hyphenation by using the language name
-`nohyphenation'.}
-\end{otherlanguage*}
-
-Exemplo de hifenização em francês\footnote{Extraído de:
-\url{http://bigbrowser.blog.lemonde.fr/2013/02/17/tu-ne-tweeteras-point-le-vatican-interdit-aux-cardinaux-de-tweeter-pendant-le-conclave/}}:
-
-\begin{otherlanguage*}{french}
-\textit{Texte en français. Pas question que Twitter ne vienne faire une
-concurrence déloyale à la traditionnelle fumée blanche qui marque l'élection
-d'un nouveau pape. Pour éviter toute fuite précoce, le Vatican a donc pris un
-peu d'avance, et a déjà interdit aux cardinaux qui prendront part au vote
-d'utiliser le réseau social, selon Catholic News Service. Une mesure valable
-surtout pour les neuf cardinaux – sur les 117 du conclave – pratiquants très
-actifs de Twitter, qui auront interdiction pendant toute la période de se
-connecter à leur compte.}
-\end{otherlanguage*}
-
-Pequeno texto em espanhol\footnote{Extraído de:
-\url{http://internacional.elpais.com/internacional/2013/02/17/actualidad/1361102009_913423.html}}:
-
-\foreignlanguage{spanish}{\textit{Decenas de miles de personas ovacionan al pontífice en su
-penúltimo ángelus dominical, el primero desde que anunciase su renuncia. El Papa se
-centra en la crítica al materialismo}}.
-
-O idioma geral do texto por ser alterado como no exemplo seguinte:
-
-\begin{verbatim}
-  \selectlanguage{english}
-\end{verbatim}
-
-Isso altera automaticamente a hifenização e todos os nomes constantes de
-referências do documento para o idioma inglês. Consulte o manual da classe
-\cite{abntex2classe} para obter orientações adicionais sobre internacionalização de
-documentos produzidos com \abnTeX.
-
-A \autoref{sec-citacao} descreve o ambiente \texttt{citacao} que pode receber
-como parâmetro um idioma a ser usado na citação.
-
-% ---
-\section{Consulte o manual da classe \textsf{abntex2}}
-% ---
-
-Consulte o manual da classe \textsf{abntex2} \cite{abntex2classe} para uma
-referência completa das macros e ambientes disponíveis. 
-
-Além disso, o manual possui informações adicionais sobre as normas ABNT
-observadas pelo \abnTeX\ e considerações sobre eventuais requisitos específicos
-não atendidos, como o caso da \citeonline[seção 5.2.2]{NBR14724:2011}, que
-especifica o espaçamento entre os capítulos e o início do texto, regra
-propositalmente não atendida pelo presente modelo.
-
-% ---
-\section{Referências bibliográficas}
-% ---
-
-A formatação das referências bibliográficas conforme as regras da ABNT são um
-dos principais objetivos do \abnTeX. Consulte os manuais
-\citeonline{abntex2cite} e \citeonline{abntex2cite-alf} para obter informações
-sobre como utilizar as referências bibliográficas.
-
-%-
-\subsection{Acentuação de referências bibliográficas}
-%-
-
-Normalmente não há problemas em usar caracteres acentuados em arquivos
-bibliográficos (\texttt{*.bib}). Porém, como as regras da ABNT fazem uso quase
-abusivo da conversão para letras maiúsculas, é preciso observar o modo como se
-escreve os nomes dos autores. Na ~\autoref{tabela-acentos} você encontra alguns
-exemplos das conversões mais importantes. Preste atenção especial para `ç' e `í'
-que devem estar envoltos em chaves. A regra geral é sempre usar a acentuação
-neste modo quando houver conversão para letras maiúsculas.
-
-\begin{table}[htbp]
-\caption{Tabela de conversão de acentuação.}
-\label{tabela-acentos}
-
-\begin{center}
-\begin{tabular}{ll}\hline\hline
-acento & \textsf{bibtex}\\
-à á ã & \verb+\`a+ \verb+\'a+ \verb+\~a+\\
-í & \verb+{\'\i}+\\
-ç & \verb+{\c c}+\\
-\hline\hline
-\end{tabular}
-\end{center}
-\end{table}
-
-
-% ---
-\section{Precisa de ajuda?}
-% ---
-
-Consulte a FAQ com perguntas frequentes e comuns no portal do \abnTeX:
-\url{https://github.com/abntex/abntex2/wiki/FAQ}.
-
-Inscreva-se no grupo de usuários \LaTeX:
-\url{http://groups.google.com/group/latex-br}, tire suas dúvidas e ajude
-outros usuários.
-
-Participe também do grupo de desenvolvedores do \abnTeX:
-\url{http://groups.google.com/group/abntex2} e faça sua contribuição à
-ferramenta.
-
-% ---
-\section{Você pode ajudar?}
-% ---
-
-Sua contribuição é muito importante! Você pode ajudar na divulgação, no
-desenvolvimento e de várias outras formas. Veja como contribuir com o \abnTeX\
-em \url{https://github.com/abntex/abntex2/wiki/Como-Contribuir}.
-
-% ---
-\section{Quer customizar os modelos do \abnTeX\ para sua instituição ou
-universidade?}
-% ---
-
-Veja como customizar o \abnTeX\ em:
-\url{https://github.com/abntex/abntex2/wiki/ComoCustomizar}.
-
