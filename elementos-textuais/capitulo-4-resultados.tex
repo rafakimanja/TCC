@@ -1,0 +1,54 @@
+\chapter{Resultados Obtidos}
+
+Como resultado deste trabalho, foi desenvolvida a API do Nexus Tech, com a implementação das funcionalidades necessárias para a utilização básica do sistema. 
+O código-fonte do projeto foi disponibilizado em um repositório público no \textit{GitHub}\footnote{https://github.com/fabricadesw/nexustech}. 
+Além disso, a API foi hospedada em um servidor privado, no qual permanece ativa, permitindo que suas funcionalidades sejam testadas em condições reais de uso, 
+além dos testes em máquina local.
+
+\section{Desenvolvimento}
+% ---
+As funcionalidades essenciais para a utilização do sistema foram implementadas, incluindo o cadastro e o login por meio da conta Google do usuário. 
+Após a autenticação, o usuário deve preencher seu cadastro com as informações necessárias, que também podem ser alteradas posteriormente.
+
+Foram implementadas funcionalidades relacionadas ao cadastro de demandas e à alteração de seu estado pelos professores. 
+O sistema também permite a realização de denúncias e o banimento de usuários em casos de demandas falsas ou que violem 
+as diretrizes e o propósito da aplicação. Além disso, usuários administradores possuem acesso a uma visão geral com métricas em tempo real.
+
+O sistema de recomendação foi implementado e encontra-se em uso, com processamento em segundo plano para evitar interrupções no fluxo de utilização.
+Entretanto, ainda é necessário passar por um período de testes mais prolongado para que seja possível verificar com maior clareza 
+se as recomendações são efetivas conforme o planejado.
+
+Também foi implementado um sistema de notificações para fornecer aos usuários retorno sobre as ações às quais estão vinculados.
+A API utiliza o \textit{Firebase Cloud Messaging (FCM)}\footnote{https://firebase.google.com/docs/cloud-messaging?hl=pt-br},
+uma solução de mensagens que permite a entrega aos dispositivos dos clientes. Como o \textit{FCM} já estava implementado no
+aplicativo antes da migração, esse recurso foi aproveitado, a API dispara a notificação quando ocorre um evento, 
+e o \textit{FCM} realiza sua distribuição aos dispositivos.
+% ---
+
+\section{Testes com Usuários}
+% ---
+Os testes com usuários foram elaborados com o objetivo de obter avaliações de usuários reais sobre as funcionalidades do sistema, sua interface e aparência. 
+Para facilitar a distribuição e a utilização, o aplicativo foi disponibilizado em uma versão web.
+
+Após utilizarem o sistema, os participantes foram orientados a responder a um questionário disponibilizado no Apêndice~\ref{ap:questionario}, no qual foram identificados
+como demandantes ou professores. De acordo com o perfil informado, foram apresentadas perguntas voltadas às funcionalidades acessíveis a cada grupo. 
+Ao todo, foram registradas cinco respostas ao questionário, sendo [X] de demandantes e [Y] de professores.
+
+\subsection{Demandantes}
+Com base nas respostas, quatro participantes declararam estar muito satisfeitos com o cadastro e o acesso à conta, 
+enquanto um informou estar satisfeito. Em relação à interface visual, os cinco participantes afirmaram estar satisfeitos.
+
+Quanto ao cadastro e ao acompanhamento das demandas, três participantes declararam estar muito satisfeitos, um informou estar satisfeito 
+e um não se mostrou satisfeito nem insatisfeito. Nas respostas descritivas, os participantes caracterizaram a experiência como simples, prática e intuitiva.
+Um deles destacou a facilidade de acesso por meio da conta Google e a organização das funcionalidades na tela inicial.
+
+Apesar da avaliação predominantemente positiva, foram identificadas oportunidades de melhoria. Um participante relatou dificuldades relacionadas
+à adaptação da interface a telas menores, enquanto outro observou que foi possível cadastrar dados inválidos nos campos de nome e endereço. 
+Também foi mencionado que alguns campos do cadastro de demanda poderiam receber orientações mais específicas, a fim de auxiliar o usuário no preenchimento.
+
+Entre as sugestões, destacam-se a apresentação de informações mais detalhadas sobre o andamento das demandas, o aprimoramento visual da interface,
+o envio de notificações por e-mail e a inclusão de categorias para auxiliar na organização e no encaminhamento das solicitações.
+
+\subsection{Professores}
+escrever sobre as respostas de professores
+% ---
