@@ -45,12 +45,12 @@ No Nexus Tech, a recomendação tem como objetivo apresentar aos professores dem
 em busca semântica, que considera o significado e o contexto das informações, permitindo identificar 
 conteúdos relacionados mesmo quando não apresentam exatamente os mesmos termos \cite{elastic2023}.
 
-Uma das formas de realizar essa comparação é por meio de \textit{embeddings}, representações numéricas de dados 
+Uma das formas de realizar essa comparação é por meio de  , representações numéricas de dados 
 como palavras, frases ou documentos, em forma de vetores, que podem expressar relações semânticas. Essas representações 
 permitem comparar informações textuais em tarefas de busca e recomendação \cite{ribeiro2025}. 
 
 No sistema desenvolvido, o modelo de \textit{Large Language Model} (LLM), ou Modelo de Linguagem Grande, \textit{mxbai-embed-large} 
-é utilizado para transformar os textos das demandas e das áreas dos professores em vetores \cite{mixedbreadEmbedLarge}. 
+foi utilizado como ferramente para transformar os textos em vetores, conhecidos como \textit{embeddings} \cite{mixedbreadEmbedLarge}. 
 Após a geração dos vetores, é necessário compará-los para identificar a proximidade entre as informações 
 representadas. Para essa finalidade, pode ser utilizada a similaridade do cosseno, uma medida que 
 compara dois vetores por meio do cosseno do ângulo formado entre eles. Quanto mais próximo de 1 for o 

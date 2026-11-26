@@ -1,58 +1,146 @@
-\chapter{Sistema/Protótipo/Estudo/Análise...}
+\chapter{Desenvolvimento}
+
+\section{Banco de Dados}
 % ---
-Neste capitulo você deve explicar o que fez, seu sistema/protótipo/etc... Título livre.\newline 
+Para o armazenamento e gerenciamento das informações, foi utilizado o sistema de gerenciamento de 
+banco de dados relacional \textit{PostgreSQL}\footnote{https://www.postgresql.org/docs}. A modelagem 
+do banco foi realizada com base nos requisitos e nos documentos previamente elaborados para o projeto, 
+além da estrutura de dados existente na versão inicial do aplicativo, que utilizava o \textit{Firebase}.
 
-Este capítulo possui também exemplos de como inserir código no texto.
+O banco de dados armazena as informações necessárias para o funcionamento da aplicação, como os dados 
+dos usuários, das demandas e das áreas associadas aos professores. Para atender às necessidades do sistema 
+de recomendação, também foi utilizada a extensão \textit{Pgvector}\footnote{https://github.com/pgvector/pgvector}, 
+que permite armazenar e comparar as representações vetoriais das demandas e das áreas cadastradas.
+
+(imagem do modelo relacional do banco)
 % ---
-\section{Vestibulum ante ipsum primis in faucibus orci luctus et ultrices
-posuere cubilia Curae}
+\section{API}
+% ---
+A API do projeto foi pensada exclusivamente para a comunicação entre o aplicativo e seus serviços, 
+por meio dela são disponibilizadas funcionalidades relacionadas a autenticação, controle de usuários, 
+persistência de dados, recomendações, notificações, dentre outras funcionalidades disponibilizadas para 
+o sistema.
+
+No desenvolvimento foram utilizados a linguagem de programação \textit{Go}\footnote{ https://go.dev/doc}, 
+em conjunto com o \textit{framework Gin}\footnote{https://gin-gonic.com/en/docs}. 
+O \textit{Gin} foi empregado na definição de rotas e no tratamento das requisições HTTP. Foi abordado 
+o uso de uma arquitetura modular em camadas, onde cada módulo é responsável por uma entidade do banco de dados e
+cada camada é atribuída uma única responsabilidade.
+
+(print do modulo de professores)
+
+Afim de atender o correto funcionamento de determinados módulos, como o de recomendação e notificações,
+testes automatizados foram realizados.
 % ---
 
-\lipsum[21-22]
+\section{Login e Autenticação}
+% ---
+O \textit{login} da aplicação foi implementado por meio da autenticação via conta Google. Após o usuário realizar 
+a autenticação via \textit{e-mail}, o aplicativo envia à API o \textit{Google\_id} do cliente, um identificador
+única da conta Google do usuário, ele por sua vez, é validado antes da criação ou \textit{login} da conta.
 
-\section{Inserindo código no texto}
+No momento em que a aplicação registra o \textit{Google\_id} do cliente como válido, o usuário é direcionado
+para sua página corresponde ao seu perfil de usário. Internamente a aplicação verifica o endereço de
+\textit{e-mail} do usuário. Caso ele termine com \textbf{@gmail.com}, o usuário é enquadrado na categoria ``demandante''.
+Caso o \textit{e-mail} do usuário terminei com o domínio de \textit{e-mail} registrado para professores do 
+IFRS - campus Osório, o usuário é enquadrado na categoria ``professor''. Para ser considerado um usário de categoria
+``administrador'' é necessário adicionar seu endereço de \textit{e-mail} dentro da aplicação, através de variaveis de
+ambiente, um arquivo dentro da aplicação que contém informações que não são acessíveis de maneira externa.
 
-Abaixo são apresentados exemplos de códigos inseridos no texto usando o pacote listings.
+Após o processo inicial, a aplicação gera uma \textit{token}, uma espécie de chave digital, no padrão \textit{JWT}, 
+utilizado nas requisições de rotas protegidas. Este \textit{token} contém informações importantes em campos 
+determinados:
+\begin{itemize}
+    \item \textit{id}: identificador único do usuário dentro do sistema.
+    \item \textit{role}: seu nível de acesso no sistema, podendo ser demandante, professor ou administrador.
+    \item \textit{iat}: campo de identificação referênte a data e hora em que aquele token foi gerado.
+    \item \textit{exp}: campo de identificação referênte a data e hora em que aquele token vai expirar, após este tempo, o token vira inválido sendo necessário uma nova autenticação.
+\end{itemize} 
 
-%Inserindo código diretamente no texto
-\begin{lstlisting}[language=c, caption={Exemplo de código C}, upquote=true]
-#include <stdio.h>
-
-int main(int argc, const char * argv[]) {
-struct pessoa{
-char nome[20];
-char sobreNome[20];
-unsigned short idade;
-char cpf[15];
-}p1;
-//struct pessoa p1;
-
-printf("Digite o nome: ");
-scanf("%s",p1.nome);
-printf("Digite o sobrenome: ");
-scanf("%s",p1.sobreNome);
-printf("Digite a idade: ");
-scanf("%hu",&p1.idade);
-printf("Digite o CPF: ");
-scanf("%s",p1.cpf);
-
-printf("\nO nome da pessoa eh: %s", p1.nome);
-printf("\nO sobrenome da pessoa eh: %s", p1.sobreNome);
-printf("\nA idade da pessoa eh: %d", p1.idade);
-printf("\nO CPF da pessoa eh: %s\n", p1.cpf);
+\begin{lstlisting}[language=go, caption={Exemplo da estrutura de um token em Go}, upquote=true]
+claims := jwt.MapClaims{
+    "id":   u.ID,
+    "role": u.Role,
+    "iat":  now.Unix(),
+    "exp":  expires.Unix(),
 }
+
+token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 \end{lstlisting}
 
-\lipsum[1]
+Por fim, este token é assinado criptograficamente para garantir que nenhuma informação não será exposta indevidamente. 
+A cada requisição, é realizado uma nova verificado e a situação da conta é consultada. As permissões também consideram 
+as regras de acesso aos recursos solicitados de acordo com o perfil do usuário.
 
-%Ao invés de inserir código diretamente no texto, é recomendável importar um arquivo com o código
+% ---
+\section{Documentação}
+% ---
+A documentação da API foi organizada em arquivos que descrevem a arquitetura, as rotas e os principais fluxos da aplicação.
+Nela são apresentadas informações como os métodos das requisições, os dados esperados e as permissões necessárias para 
+acessar cada funcionalidade. Para a descrição das rotas, foi utilizada a especificação \textit{OpenAPI}, que permite 
+descrever APIs em um formato que pode ser processado por ferramentas e utilizado na apresentação de sua documentação 
+\cite{openapiIntroduction}. Também foi disponibilizada uma interface interativa no endereço \textbf{/docs}, 
+por meio da qual é possível consultar e realizar requisições às rotas. A especificação utilizada pela interface 
+está disponível no endereço \textbf{/openapi.json}.
 
-%Importanto arquivo de código
-\lstinputlisting[language=Java,caption={Exemplo de código java}]{codigos/Minhaclasse.java}
+(imagem da interface da docsw)
+% ---
+\section{Sistema de Recomendação}
+% ---
 
-O método abaixo mostra a string mensagem recebida como parametro e retorna um inteiro digitado pelo usuario. Através de tratamento de exceções, o método executará até que o usuário digite um inteiro válido.
+O sistema de recomendação foi desenvolvido para apresentar aos professores demandas relacionadas às suas áreas técnicas 
+e de interesse. Para isso, utilizou-se uma abordagem de busca semântica, que permite comparar informações considerando 
+relações de significado. Para a comparação, foram utilizadas o título juntamente com a descrição da demanda, 
+além das áreas cadastradas pelos professores, tanto as de interesse quanto as técnicas.
 
-%Para inserir apenas algumas linhas do arquivo
-\lstinputlisting[language=Java, caption={Método LerInteiro}, firstline=39, lastline=54]{codigos/Ferramentas.java}
+Dentro deste contexto, a área técnica corresponde ao campo em que o professor possui conhecimentos 
+e competências adquiridos por meio de sua formação ou experiência profissional. A área de interesse, por sua vez, 
+indica um tema que o professor deseja investigar ou explorar em projetos, independentemente de sua experiência prévia 
+no assunto. Essas áreas podem coincidir quando o docente pretende aprofundar sua atuação em um campo que já domina. 
+Ao considerar ambas, o sistema pode recomendar demandas relacionadas tanto às competências do professor quanto aos 
+temas nos quais ele deseja atuar.
 
-\lipsum[2-3]
+Quando uma novo registro de demanda ou área é adicionado ao sistema, a API encaminha o título e descrição no caso de uma demanda, 
+ou o texto do nome de uma área de professor, ao \textit{Ollama}\footnote{https://docs.ollama.com/}, 
+ferramenta utilizada para disponibilizar a comunicação com o modelo \textit{mxbai-embed-large}, responsável por gerar os \textit{embeddings}.
+A geração é realizada em segundo plano, permitindo que as requisições de cadastro sejam concluídas sem aguardar o 
+processamento do modelo. As demandas e áreas que ainda não possuem um vetor não são incluídas na comparação.
+
+Para realizar a recomendação, foi criada uma consulta \textit{SQL}, \textit{Structured Query Language}, ou Linguagem de Consulta Estruturada. 
+A consulta seleciona as demandas disponíveis e compara seus vetores com os vetores das áreas do professor por meio da similaridade do cosseno.
+
+Optou-se por reunir a seleção, a pontuação e a ordenação das demandas em uma única consulta.
+Uma implementação que consultasse o banco separadamente para cada área do professor exigiria
+chamadas sucessivas e transferiria à API a tarefa de reunir as correspondências obtidas para
+uma mesma demanda. Na solução adotada, o PostgreSQL seleciona a área de maior pontuação para
+cada demanda e devolve à API apenas a lista ordenada, até o limite solicitado. Dessa forma,
+evitam-se chamadas adicionais ao banco e a transferência de resultados intermediários,
+dois fatores que podem aumentar o tempo de resposta da recomendação.
+
+\lstinputlisting[language=SQL, caption={Consulta SQL do Sistema de Recomendação de Demandas}]{codigos/suggest_demands.sql}
+
+O cálculo da similaridade entre o vetor da demanda e o vetor de uma área do professor é realizado diretamente na consulta ao banco de dados, 
+por meio da seguinte expressão:
+
+\lstinputlisting[language=SQL, caption={Cálculo Similaridade entre vetores}, firstline=12, lastline=12]{codigos/suggest_demands.sql}
+
+Nessa expressão, o operador calcula a distância do cosseno entre os vetores. O valor obtido é subtraído de 1 
+para obter a similaridade, enquanto a função \textbf{GREATEST} estabelece zero como limite 
+mínimo para o resultado.
+
+Em uma representação matemático, temos a seguinte equação:
+
+(equação pica)
+
+Dado que \(s(d,a)\) representa a similaridade entre a demanda e a área do professor, 
+\(d\) e \(a\) correspondem aos respectivos vetores e a expressão \(\mathrm{dist}_{\mathrm{cos}}(d,a)\) 
+representa a distância do cosseno entre eles.
+
+Em sistemas de recomendação, diferentes critérios podem receber pesos distintos para representar
+sua importância no processo de recomendação \cite{jesus2017}. No Nexus Tech, foram atribuídos os 
+pesos de 0,8 às áreas técnicas e 0,5 às áreas de interesse, dando maior influência às áreas 
+técnicas no cálculo da pontuação final. Assim, cada demanda é classificada com base em sua
+melhor correspondência com o perfil do professor, ainda que se relacione a mais de uma de suas áreas.
+
+(imagem modelo sistema de recomendação)
+% ---
