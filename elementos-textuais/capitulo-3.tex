@@ -44,13 +44,13 @@ testes automatizados foram realizados.
 % ---
 O \textit{login} da aplicação foi implementado por meio da autenticação via conta Google. Após o usuário realizar 
 a autenticação via \textit{e-mail}, o aplicativo envia à API o \textit{Google\_id} do cliente, um identificador
-única da conta Google do usuário, ele por sua vez, é validado antes da criação ou \textit{login} da conta.
+única da conta Google do usuário. Tal identificador, por sua vez, é validado antes da criação ou \textit{login} da conta.
 
 No momento em que a aplicação registra o \textit{Google\_id} do cliente como válido, o usuário é direcionado
-para sua página corresponde ao seu perfil de usário. Internamente a aplicação verifica o endereço de
-\textit{e-mail} do usuário. Caso ele termine com \textbf{@gmail.com}, o usuário é enquadrado na categoria ``demandante''.
-Caso o \textit{e-mail} do usuário terminei com o domínio de \textit{e-mail} registrado para professores do 
-IFRS - campus Osório, o usuário é enquadrado na categoria ``professor''. Para ser considerado um usário de categoria
+para a página corresponde ao seu perfil de usuário. Internamente, a aplicação verifica o endereço de
+\textit{e-mail} do usuário; caso ele termine com \textbf{@gmail.com}, o usuário é enquadrado na categoria ``demandante'';
+caso o \textit{e-mail} do usuário terminei com o domínio de \textit{e-mail} registrado para professores do 
+IFRS - campus Osório, o usuário é enquadrado na categoria ``professor''. Para ser considerado um usuário de categoria
 ``administrador'' é necessário adicionar seu endereço de \textit{e-mail} dentro da aplicação, através de variaveis de
 ambiente, um arquivo dentro da aplicação que contém informações que não são acessíveis de maneira externa.
 
@@ -60,8 +60,8 @@ determinados:
 \begin{itemize}
     \item \textit{id}: identificador único do usuário dentro do sistema.
     \item \textit{role}: seu nível de acesso no sistema, podendo ser demandante, professor ou administrador.
-    \item \textit{iat}: campo de identificação referênte a data e hora em que aquele token foi gerado.
-    \item \textit{exp}: campo de identificação referênte a data e hora em que aquele token vai expirar, após este tempo, o token vira inválido sendo necessário uma nova autenticação.
+    \item \textit{iat}: campo de identificação referente a data e hora em que aquele token foi gerado.
+    \item \textit{exp}: campo de identificação referente a data e hora em que aquele token vai expirar, após este tempo, o token vira inválido sendo necessário uma nova autenticação.
 \end{itemize} 
 
 \begin{lstlisting}[language=go, caption={Exemplo da estrutura de um token em Go}, upquote=true]
@@ -75,8 +75,8 @@ claims := jwt.MapClaims{
 token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 \end{lstlisting}
 
-Por fim, este token é assinado criptograficamente para garantir que nenhuma informação não será exposta indevidamente. 
-A cada requisição, é realizado uma nova verificado e a situação da conta é consultada. As permissões também consideram 
+Por fim, este token é assinado criptograficamente para garantir que nenhuma informação seja exposta indevidamente. 
+A cada requisição, é realizado uma nova verificação e a situação da conta é consultada. As permissões também consideram 
 as regras de acesso aos recursos solicitados de acordo com o perfil do usuário.
 
 % ---
@@ -115,7 +115,7 @@ no assunto. Essas áreas podem coincidir quando o docente pretende aprofundar su
 Ao considerar ambas, o sistema pode recomendar demandas relacionadas tanto às competências do professor quanto aos 
 temas nos quais ele deseja atuar.
 
-Quando uma novo registro de demanda ou área é adicionado ao sistema, a API encaminha o título e descrição no caso de uma demanda, 
+Quando uma novo registro de demanda ou área é adicionado ao sistema, a API encaminha o título e a descrição no caso de uma demanda, 
 ou o texto do nome de uma área de professor, ao \textit{Ollama}\footnote{\url{https://docs.ollama.com/}}, 
 ferramenta utilizada para disponibilizar a comunicação com o modelo \textit{mxbai-embed-large}, responsável por gerar os \textit{embeddings}.
 A geração é realizada em segundo plano, permitindo que as requisições de cadastro sejam concluídas sem aguardar o 
