@@ -42,6 +42,12 @@ testes automatizados foram realizados.
 
 \section{Login e Autenticação}
 % ---
+A implementação de um novo fluxo de autenticação foi necessária devido à migração do 
+\textit{Firebase} para um \textit{back-end} próprio. Na versão anterior, o \textit{Firebase} 
+gerenciava a autenticação dos usuários. Com a migração, a API passou a associar a identidade 
+do usuário à sua conta no Nexus Tech e a emitir o token usado para acessar recursos protegidos.
+Para o usuário, o procedimento de login permaneceu o mesmo.
+
 O \textit{login} da aplicação foi implementado por meio da autenticação via conta Google. Após o usuário realizar 
 a autenticação via \textit{e-mail}, o aplicativo envia à API o \textit{Google\_id} do cliente, um identificador
 única da conta Google do usuário. Tal identificador, por sua vez, é validado antes da criação ou \textit{login} da conta.
