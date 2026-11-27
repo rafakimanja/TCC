@@ -42,22 +42,52 @@ usuários autenticados durante as requisições na API.
 \section{Sistema de Recomendação}
 % ---
 
-Sistemas de recomendação são utilizados para auxiliar os usuários na identificação de itens que possam 
-ser relevantes aos seus interesses. Para produzir essas recomendações, podem ser considerados diferentes 
-critérios relacionados aos usuários e aos itens disponíveis \cite{jesus2017}.
+Sistemas de recomendação ajudam o usuário a escolher entre os itens disponíveis ao 
+estimar quais correspondem aos seus interesses \cite{ojokoh2015}. Essa seleção reduz 
+o conjunto de opções que a pessoa precisa examinar e depende das informações que o 
+sistema reúne sobre ela. O usuário pode declarar suas preferências, indicando temas de interesse,
+ou expressá-las indiretamente por meio de interações com os itens.
+
+A forma de estimar esse interesse varia conforme a técnica adotada. \citeonline{ojokoh2015}
+distinguem a filtragem colaborativa, a filtragem baseada em conteúdo e as abordagens híbridas.
+Na filtragem colaborativa, sugestões podem ser realizadas por meio de uma análise do histórico
+do usuário, semelhante a de outros usuários, e suas preferências. Na filtragem baseada em conteúdo
+a sugestão parte dos gostos definidos pelos próprios usuários. Uma abordagem híbrida pode combinar
+essas duas fontes de informação ao produzir a sugestão.
 
 No Nexus Tech, a recomendação tem como objetivo apresentar aos professores demandas relacionadas 
-às suas áreas técnicas e de interesse. Para estabelecer essa relação, foi adotada uma abordagem baseada 
-em busca semântica, que considera o significado e o contexto das informações, permitindo identificar 
-conteúdos relacionados mesmo quando não apresentam exatamente os mesmos termos \cite{elastic2023}.
+às suas áreas, sejam elas técnicas ou de interesse. As áreas técnicas representam os campos em 
+que o professor declara possuir conhecimentos ou experiência, enquanto as áreas de interesse correspondem 
+aos temas que ele deseja explorar ou nos quais gostaria de atuar. O sistema considera ambos os tipos de área 
+ao identificar demandas compatíveis com o perfil do professor, mas atribui pesos distintos a cada um. 
+Essa prática permite representar a importântica de cada área no processo de uma recomendação \cite{jesus2017}.
 
-Uma das formas de realizar essa comparação é por meio de  , representações numéricas de dados 
-como palavras, frases ou documentos, em forma de vetores, que podem expressar relações semânticas. Essas representações 
-permitem comparar informações textuais em tarefas de busca e recomendação \cite{ribeiro2025}. 
+Para o projeto foi optado pela técnica da filtragem baseada em conteúdo, onde, cruzamos as informações
+das áreas do professores com os dados das demandas preenchidas pelos usuários. Para garantir que as 
+informações contenham significado e contexto semelhantes, foi adotada a busca semântica, que nos permite 
+identificar conteúdos relacionados mesmo quando não apresentam  exatamente os mesmos termos \cite{elastic2023}.
 
-No sistema desenvolvido, o modelo de \textit{Large Language Model} (LLM), ou Modelo de Linguagem Grande, \textit{mxbai-embed-large} 
-foi utilizado como ferramente para transformar os textos em vetores, conhecidos como \textit{embeddings} \cite{mixedbreadEmbedLarge}. 
-Após a geração dos vetores, é necessário compará-los para identificar a proximidade entre as informações 
+Uma das formas de realizar essa comparação é por meio de \textit{embeddings},
+representações numéricas de dados como palavras, frases ou documentos, em forma de vetores. Essas 
+representações permitem comparar informações textuais em tarefas de busca e recomendação \cite{ribeiro2025}.
+Eles que podem expressar as relações semânticas e, nos permite realizar as comparações das áreas dos professores
+com o conteúdo descrito de uma demanda. 
+
+No sistema desenvolvido, foi utilizado o modelo de \textit{Large Language Model} (LLM), ou Modelo de Linguagem Grande,
+\textit{mxbai-embed-large} ferramenta de uso local capaz de transformar textos em \textit{embeddings} \cite{mixedbreadEmbedLarge}.
+
+\begin{figure}[htb]
+	\caption{\label{fig_embedding}Exemplo Conversão \textit{Embedding}}
+	\begin{center}
+	    \includegraphics[scale=0.2]{imagens/representacao-embedding.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+\section{JWT}
+
+A \autoref{fig_embedding} exemplifica a conversão da palavra “Educação” em um vetor numérico com valores ilustrativos.
+
+Após a geração dos dados vetorizados, é necessário compará-los para identificar a proximidade entre as informações 
 representadas. Para essa finalidade, pode ser utilizada a similaridade do cosseno, uma medida que 
 compara dois vetores por meio do cosseno do ângulo formado entre eles. Quanto mais próximo de 1 for o 
 resultado, mais semelhantes serão suas direções; valores próximos de 0 indicam menor proximidade 
