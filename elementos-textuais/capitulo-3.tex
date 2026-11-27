@@ -156,11 +156,22 @@ Dado que \(s(d,a)\) representa a similaridade entre a demanda e a área do profe
 \(d\) e \(a\) correspondem aos respectivos vetores e a expressão \(\mathrm{dist}_{\mathrm{cos}}(d,a)\) 
 representa a distância do cosseno entre eles.
 
-Em sistemas de recomendação, diferentes critérios podem receber pesos distintos para representar
-sua importância no processo de recomendação \cite{jesus2017}. No Nexus Tech, foram atribuídos os 
-pesos de 0,8 às áreas técnicas e 0,5 às áreas de interesse, dando maior influência às áreas 
-técnicas no cálculo da pontuação final. Assim, cada demanda é classificada com base em sua
-melhor correspondência com o perfil do professor, ainda que se relacione a mais de uma de suas áreas.
+No Nexus Tech, foram atribuídos os pesos de 0,8 às áreas técnicas e 0,5 às áreas de interesse,
+como demonstrado neste trecho do código:
+
+\lstinputlisting[language=SQL, caption={Pesos Áreas}, firstline=13, lastline=16]{codigos/suggest_demands.sql}
+
+Os pesos foram definidos para priorizar as áreas técnicas e, ao mesmo tempo, permitir
+que a área de interesse mais próxima da demanda obtenha a maior pontuação. Quanto menor 
+a diferença entre os pesos, menor é a vantagem atribuída à área técnica e maior é a influência
+da similaridade na comparação. Com pesos iguais, a pontuação depende apenas da similaridade.
+À medida que o peso da área técnica aumenta em relação ao da área de interesse, esta precisa
+apresentar uma similaridade maior para superar a pontuação da área técnica.
+
+Para avaliar os pesos definidos, foram realizadas simulações com valores de teste e diferentes 
+combinações de pesos . A escolha dos valores de  0,8 e 0,5, foram considerados adequados ao objetivo
+inicial do sistema. Neste cenário, uma área de interesse é capaz de superar uma área técnica quando 
+sua similaridade com a demanda é superior a 1,6 vezes.
 
 \begin{figure}[htb]
 	\caption{\label{fig_recomendacao} Fluxo Sistema Recomendação}
