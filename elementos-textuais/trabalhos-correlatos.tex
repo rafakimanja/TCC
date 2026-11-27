@@ -1,0 +1,28 @@
+% ---
+\chapter{Trabalhos Correlatos}
+% ---
+
+A pesquisa bibliográfica foi realizada nos seguintes repositórios:
+SciELO\footnote{\url{https://www.scielo.br}}, Tear\footnote{\url{https://periodicos.ifrs.edu.br/index.php/tear/index}},
+ScientiaTec\footnote{\url{https://periodicos.ifrs.edu.br/index.php/ScientiaTec/index}} e no Google Acadêmico\footnote{\url{https://scholar.google.com/?hl=pt-BR}}.
+A busca partiu dos termos \textbf{busca semântica}, \textbf{sistemas de recomendação} e \textbf{\textit{embedding}}. 
+Como muitos resultados estavam fora do escopo da pesquisa, acrescentou-se o termo \textbf{API} para refinar a seleção.
+
+\citeonline{heidemann2023} apresenta o desenvolvimento de uma API REST para sistemas de recomendação. 
+A API permite que sistemas web registrem informações e solicitem recomendações para seus usuários. 
+Para avaliar a proposta, foi desenvolvido um protótipo de recomendação de filmes, utilizando o conjunto 
+de dados MovieLens. O autor propõe uma API que poderia atender a diferentes 
+sistemas e que emprega um \textit{framework}, um conjunto de ferramentas prontas, para realizar as recomendações.
+
+\citeonline{ferreira2023} descreve um sistema de recomendação de publicações acadêmicas. 
+O sistema utiliza dissertações e teses do Programa de Pós-Graduação em Engenharia Elétrica e de 
+Computação da Universidade Federal do Rio Grande do Norte (UFRN). Os dados foram coletados 
+do repositório da universidade por meio de web scraping e através de técnicas de \textit{embedding}, 
+são realizadas as recomendações. O autor decidiu por utilizar a API da OpenAI para a geração dos 
+\textit{embeddings} através do modelo \textit{text-embedding-ada-002}, com cobrança por token utilizado.
+
+\citeonline{rosa2023} descreve uma aplicação para auxiliar no registro e no controle de 
+atividades de extensão dos cursos de graduação da Faculdade de Computação da Universidade Federal 
+de Uberlândia (UFU). O estudo detalha a arquitetura da aplicação, 
+as tecnologias e a metodologia utilizadas, sem a implementação de um sistema dedicado
+a recomendar demandas.

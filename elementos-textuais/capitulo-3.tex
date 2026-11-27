@@ -2,17 +2,26 @@
 
 \section{Banco de Dados}
 % ---
-Para o armazenamento e gerenciamento das informações, foi utilizado o sistema de gerenciamento de 
-banco de dados relacional \textit{PostgreSQL}\footnote{https://www.postgresql.org/docs}. A modelagem 
+As informações são armazenadas no sistema de gerenciamento de 
+banco de dados relacional \textit{PostgreSQL}\footnote{\url{https://www.postgresql.org/docs}}. A modelagem 
 do banco foi realizada com base nos requisitos e nos documentos previamente elaborados para o projeto, 
 além da estrutura de dados existente na versão inicial do aplicativo, que utilizava o \textit{Firebase}.
 
 O banco de dados armazena as informações necessárias para o funcionamento da aplicação, como os dados 
 dos usuários, das demandas e das áreas associadas aos professores. Para atender às necessidades do sistema 
-de recomendação, também foi utilizada a extensão \textit{Pgvector}\footnote{https://github.com/pgvector/pgvector}, 
+de recomendação, também foi utilizada a extensão \textit{Pgvector}\footnote{\url{https://github.com/pgvector/pgvector}}, 
 que permite armazenar e comparar as representações vetoriais das demandas e das áreas cadastradas.
 
-(imagem do modelo relacional do banco)
+\begin{figure}[htb]
+	\caption{\label{fig_database} Modelo Relacional Simplificado}
+	\begin{center}
+	    \includegraphics[scale=0.2]{imagens/modelo-relacional-simplificado.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+
+A \autoref{fig_database} apresenta um modelo relacional simplificado do banco de dados, 
+apresentado algumas das principais tabelas que fazem parte do sistema.
 % ---
 \section{API}
 % ---
@@ -21,13 +30,11 @@ por meio dela são disponibilizadas funcionalidades relacionadas a autenticaçã
 persistência de dados, recomendações, notificações, dentre outras funcionalidades disponibilizadas para 
 o sistema.
 
-No desenvolvimento foram utilizados a linguagem de programação \textit{Go}\footnote{ https://go.dev/doc}, 
-em conjunto com o \textit{framework Gin}\footnote{https://gin-gonic.com/en/docs}. 
+No desenvolvimento foram utilizados a linguagem de programação \textit{Go}\footnote{\url{https://go.dev/doc}}, 
+em conjunto com o \textit{framework Gin}\footnote{\url{https://gin-gonic.com/en/docs}}. 
 O \textit{Gin} foi empregado na definição de rotas e no tratamento das requisições HTTP. Foi abordado 
 o uso de uma arquitetura modular em camadas, onde cada módulo é responsável por uma entidade do banco de dados e
-cada camada é atribuída uma única responsabilidade.
-
-(print do modulo de professores)
+cada camada é atribuída a uma única responsabilidade.
 
 Afim de atender o correto funcionamento de determinados módulos, como o de recomendação e notificações,
 testes automatizados foram realizados.
@@ -77,13 +84,21 @@ as regras de acesso aos recursos solicitados de acordo com o perfil do usuário.
 % ---
 A documentação da API foi organizada em arquivos que descrevem a arquitetura, as rotas e os principais fluxos da aplicação.
 Nela são apresentadas informações como os métodos das requisições, os dados esperados e as permissões necessárias para 
-acessar cada funcionalidade. Para a descrição das rotas, foi utilizada a especificação \textit{OpenAPI}, que permite 
+acessar cada funcionalidade. As rotas seguem a especificação \textit{OpenAPI}, que permite 
 descrever APIs em um formato que pode ser processado por ferramentas e utilizado na apresentação de sua documentação 
 \cite{openapiIntroduction}. Também foi disponibilizada uma interface interativa no endereço \textbf{/docs}, 
 por meio da qual é possível consultar e realizar requisições às rotas. A especificação utilizada pela interface 
 está disponível no endereço \textbf{/openapi.json}.
 
-(imagem da interface da docsw)
+\begin{figure}[htb]
+	\caption{\label{fig_docs} Interface Visual Documentação}
+	\begin{center}
+	    \includegraphics[scale=0.3]{imagens/imagem-docs.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+
+\autoref{fig_docs} mostra uma captura de tela da interface visual da documentação da API.
 % ---
 \section{Sistema de Recomendação}
 % ---
@@ -101,7 +116,7 @@ Ao considerar ambas, o sistema pode recomendar demandas relacionadas tanto às c
 temas nos quais ele deseja atuar.
 
 Quando uma novo registro de demanda ou área é adicionado ao sistema, a API encaminha o título e descrição no caso de uma demanda, 
-ou o texto do nome de uma área de professor, ao \textit{Ollama}\footnote{https://docs.ollama.com/}, 
+ou o texto do nome de uma área de professor, ao \textit{Ollama}\footnote{\url{https://docs.ollama.com/}}, 
 ferramenta utilizada para disponibilizar a comunicação com o modelo \textit{mxbai-embed-large}, responsável por gerar os \textit{embeddings}.
 A geração é realizada em segundo plano, permitindo que as requisições de cadastro sejam concluídas sem aguardar o 
 processamento do modelo. As demandas e áreas que ainda não possuem um vetor não são incluídas na comparação.
@@ -128,9 +143,14 @@ Nessa expressão, o operador calcula a distância do cosseno entre os vetores. O
 para obter a similaridade, enquanto a função \textbf{GREATEST} estabelece zero como limite 
 mínimo para o resultado.
 
-Em uma representação matemático, temos a seguinte equação:
+Em uma representação matemática, temos a seguinte equação:
 
-(equação pica)
+{
+\Large
+\begin{equation}
+    s(d, a) = \max\bigl(0, 1 - \mathrm{dist}_{\cos}(d, a)\bigr)
+\end{equation}
+}
 
 Dado que \(s(d,a)\) representa a similaridade entre a demanda e a área do professor, 
 \(d\) e \(a\) correspondem aos respectivos vetores e a expressão \(\mathrm{dist}_{\mathrm{cos}}(d,a)\) 
@@ -142,5 +162,14 @@ pesos de 0,8 às áreas técnicas e 0,5 às áreas de interesse, dando maior inf
 técnicas no cálculo da pontuação final. Assim, cada demanda é classificada com base em sua
 melhor correspondência com o perfil do professor, ainda que se relacione a mais de uma de suas áreas.
 
-(imagem modelo sistema de recomendação)
+\begin{figure}[htb]
+	\caption{\label{fig_recomendacao} Fluxo Sistema Recomendação}
+	\begin{center}
+	    \includegraphics[scale=0.22]{imagens/modelagem-sistema-recomendacao.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+
+Na \autoref{fig_recomendacao} é apresentado uma ilustração de todos os
+processos realizados pelo sistema de recomendação.
 % ---

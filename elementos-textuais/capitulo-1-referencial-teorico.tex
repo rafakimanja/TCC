@@ -22,7 +22,13 @@ enquanto os repositórios realizam o acesso aos dados armazenados. Além disso, 
 definem a estrutura das informações utilizadas pelo sistema. Essa organização contribui 
 para a separação de responsabilidades e facilita a manutenção do código.
 
-(imagem da arquitetura)
+\begin{figure}[htb]
+	\caption{\label{fig_arquitetura}Representação da Arquitetura do Sistema}
+	\begin{center}
+	    \includegraphics[scale=0.25]{imagens/imagem-arquitetura.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
 \section{JWT}
 % ---
 
@@ -57,33 +63,9 @@ compara dois vetores por meio do cosseno do ângulo formado entre eles. Quanto m
 resultado, mais semelhantes serão suas direções; valores próximos de 0 indicam menor proximidade 
 entre as representações \cite{soares2017}.
 
-(adicionar a equação)
-% ---
-\section{Trabalhos Correlatos}
-% ---
-
-Ao realizar a pesquisa por trabalhos correlatos, foi utilizado a busca através de palavras-chave
-em repositórios de trabalhos acadêmicos. As seguintes palavras-chave foram utilizadas: 
-\textbf{busca semântica}, \textbf{sistemas de recomendação}, \textbf{\textit{embedding}}. Entretanto, se obteve uma grande quantidade 
-de trabalhos retornados pela busca que não apresentavam alguma relação com este trabalho, 
-então, foi adicionado a palavra-chave \textbf{API}, juntamente com as demais, a fim de obter uma melhor 
-filtragem dos trabalhos.
-
-\cite{heidemann2023} apresenta o desenvolvimento de uma API REST para sistemas de recomendação. 
-A API permite que sistemas web registrem informações e solicitem recomendações para seus usuários. 
-Para avaliar a proposta, foi desenvolvido um protótipo de recomendação de filmes, utilizando o conjunto 
-de dados MovieLens. A ideia trazida pelo autor neste trabalho, é uma API que poderia atender diferentes 
-sistemas, além de usar um \textit{framework}, um conjunto de ferramentas prontas, para realizar as recomendações.
-
-\cite{ferreira2023} apresenta o desenvolvimento de um sistema de recomendação para trabalhos acadêmicos. 
-O sistema utiliza dissertações e teses do Programa de Pós-Graduação em Engenharia Elétrica e de 
-Computação da Universidade Federal do Rio Grande do Norte (UFRN). Os dados foram coletados 
-do repositório da universidade por meio de web scraping e através de técnicas de \textit{embedding}, 
-são realizadas as recomendações. O autor decidiu por utilizar a API da OpenAI para a geração dos 
-\textit{embeddings} através do modelo \textit{text-embedding-ada-002}, modelo este que cobra uma taxa por token utilizado.
-
-\cite{rosa2023} apresenta o desenvolvimento de um sistema para auxiliar no registro e no controle de 
-atividades de extensão dos cursos de graduação da Faculdade de Computação da Universidade Federal 
-de Uberlândia (UFU). O trabalho descreve a construção do sistema, apresentando a arquitetura, 
-as tecnologias e a metodologia utilizadas, sem a implementação de um sistema dedicado
-a recomendar demandas.
+{
+\Large
+\begin{equation}
+    \mathrm{sim}_{\cos}(d, a) = \frac{d \cdot a}{\|d\|\,\|a\|}
+\end{equation}
+}

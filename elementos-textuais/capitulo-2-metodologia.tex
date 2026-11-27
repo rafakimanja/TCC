@@ -1,21 +1,21 @@
 \chapter{Metodologia}
 % ---
-O Nexus Tech já estava em desenvolvimento no início deste trabalho. Até então, 
+O Nexus Tech já estava em desenvolvimento quando esta pesquisa começou. Até então, 
 haviam sido definidos os requisitos e elaborados documentos técnicos, incluindo casos de uso 
 e histórias de usuário. Também já existia uma versão inicial do aplicativo, com a interface 
 concluída e as funcionalidades necessárias definidas. Esses materiais serviram 
 de base para a continuidade do projeto e para o desenvolvimento das funcionalidades 
-abordadas neste trabalho. 
+descritas neste capítulo. 
 
-Dentre todos os materiais disponíveis, algumas Histórias de Usuário já existentes foram 
-utilizadas para definir as funcionalidades da API, por serem funcionalidades que 
-fariam sentido serem implementadas.
+Algumas histórias de usuário serviram de base para selecionar 
+os recursos da API cuja implementação era pertinente
+ao projeto.
 
 (adicionar hitorias de usuarios)
 
-O aplicativo já possuía uma implementação em \textit{Dart}\footnote{https://dart.dev/overview} e 
-\textit{Flutter}\footnote{https://docs.flutter.dev/ }, que permitia testar interações e funcionalidades.
-Nessa versão inicial do sistema, utilizou-se o \textit{Firebase}\footnote{ https://firebase.google.com/docs} 
+O aplicativo já possuía uma implementação em \textit{Dart}\footnote{\url{https://dart.dev/overview}} e 
+\textit{Flutter}\footnote{\url{https://docs.flutter.dev/}}, que permitia testar interações e funcionalidades.
+Nessa versão inicial do sistema, utilizou-se o \textit{Firebase}\footnote{\url{https://firebase.google.com/docs}} 
 como plataforma de serviços \textit{back-end}. Nesta fase, a interface do 
 aplicativo já se encontrava concluída e suas funcionalidades, já estavam decididas 
 sobre o que era necessário em ter.
@@ -33,7 +33,17 @@ Conforme discutido por Conceição e Silveira \cite{conceicaoSilveiraAgeis}, ess
 o fluxo de trabalho. No projeto, o quadro foi organizado em quatro etapas: planejamento, 
 desenvolvimento, revisão e entrega.
 
-(adicionar imagem do kanban)
+\begin{figure}[htb]
+	\caption{\label{fig_kanban}Imagem Quadro Kanban}
+	\begin{center}
+	    \includegraphics[scale=0.3]{imagens/captura de tela - quadro kanban.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+
+A imagem \autoref{fig_kanban} exibi o quadro \textit{Kanban} utilizado no desenvolvimento
+do projeto. Como ferramenta visual, foi utilizado o Trello\footnote{\url{https://trello.com/guide}},
+um aplicativo de gerenciamento de projetos.
 
 As atividades necessárias referentes à construção da API foram registradas em um \textit{backlog}. 
 Cada tarefa continha título, descrição, prazo e uma etiqueta de identificação que caracterizava
