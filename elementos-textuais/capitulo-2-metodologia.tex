@@ -11,7 +11,20 @@ Algumas histórias de usuário serviram de base para selecionar
 os recursos da API cuja implementação era pertinente
 ao projeto.
 
-(adicionar hitorias de usuarios)
+\begin{center}
+    \captionof{table}{História de usuário H01: autenticação no sistema}
+    \label{tab:historia-usuario-h01}
+    \begin{tabular}{|p{0.25\linewidth}|p{0.63\linewidth}|}
+        \hline
+        \textbf{Ator envolvido} & Administrador, professor ou demandante. \\
+        \hline
+        \textbf{Pré-condições} & O usuário possui uma conta Google. \\
+        \hline
+        \textbf{Pós-condições} & O sistema autentica o usuário e o direciona para a tela correspondente ao seu perfil. \\
+        \hline
+    \end{tabular}
+\end{center}
+
 
 O aplicativo já possuía uma implementação em \textit{Dart}\footnote{\url{https://dart.dev/overview}} e 
 \textit{Flutter}\footnote{\url{https://docs.flutter.dev/}}, que permitia testar interações e funcionalidades.
@@ -22,11 +35,9 @@ sobre o que era necessário em ter.
 
 % ---
 \section{Organização e Desenvolvimento}
-O desenvolvimento foi organizado com base em práticas ágeis, inspiradas no Scrum. 
+O desenvolvimento do Nexus Tech foi organizado com base em práticas ágeis, inspiradas no Scrum. 
 Essa abordagem organiza o desenvolvimento em ciclos de trabalho e utiliza um \textit{backlog} para 
-registrar as atividades do projeto \cite{conceicaoSilveiraAgeis}. No Nexus Tech, os ciclos 
-tiveram duração de 14 dias e priorizaram tarefas essenciais para o andamento das etapas 
-seguintes.
+registrar as atividades do projeto \cite{conceicaoSilveiraAgeis}.
 
 Para acompanhar visualmente as atividades, utilizou-se um quadro Kanban. 
 Conforme discutido por Conceição e Silveira \cite{conceicaoSilveiraAgeis}, essa abordagem permite visualizar 
@@ -41,14 +52,93 @@ desenvolvimento, revisão e entrega.
 	\legend{Fonte: o autor}
 \end{figure}
 
+A Tabela~\ref{tab:historia-usuario-h01} apresenta a autenticação comum aos três perfis. Após o acesso com a conta Google, a tela inicial depende do papel do usuário no aplicativo.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+    \centering
+    \captionof{table}{História de usuário H05: moderação de demandas denunciadas}
+    \label{tab:historia-usuario-h05}
+    \begin{tabular}{|p{0.25\linewidth}|p{0.63\linewidth}|}
+        \hline
+        \textbf{Ator envolvido} & Administrador. \\
+        \hline
+        \textbf{Pré-condições} & O administrador está autenticado e há pelo menos uma demanda denunciada por professores. \\
+        \hline
+        \textbf{Pós-condições} & O sistema exclui a demanda inadequada, atribui uma penalidade (\textit{strike}) ao perfil do demandante e registra a ação no log de auditoria. \\
+        \hline
+    \end{tabular}
+    \end{minipage}
+\end{center}
+
+A Tabela~\ref{tab:historia-usuario-h05} descreve como o administrador atua após uma denúncia. O registro de auditoria permite acompanhar a exclusão da demanda, enquanto a penalidade fica vinculada ao perfil do demandante.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+    \centering
+    \captionof{table}{História de usuário H07: primeiro acesso do professor}
+    \label{tab:historia-usuario-h07}
+    \begin{tabular}{|p{0.25\linewidth}|p{0.63\linewidth}|}
+        \hline
+        \textbf{Ator envolvido} & Professor. \\
+        \hline
+        \textbf{Pré-condições} & O professor acessa o aplicativo pela primeira vez e está autenticado via Google com um e-mail do domínio \texttt{@osorio.ifrs.edu.br}. \\
+        \hline
+        \textbf{Pós-condições} & O sistema cria e armazena o perfil do professor, marca-o como ativo e libera o acesso às funcionalidades do aplicativo. \\
+        \hline
+    \end{tabular}
+    \end{minipage}
+\end{center}
+
+A Tabela~\ref{tab:historia-usuario-h07} detalha o primeiro acesso de um docente. Nessa etapa, a conta institucional é associada a um perfil ativo de professor no aplicativo.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+    \centering
+    \captionof{table}{História de usuário H08: visualização de demandas pelo professor}
+    \label{tab:historia-usuario-h08}
+    \begin{tabular}{|p{0.25\linewidth}|p{0.63\linewidth}|}
+        \hline
+        \textbf{Ator envolvido} & Professor. \\
+        \hline
+        \textbf{Pré-condições} & O professor está autenticado e possui cadastro ativo. \\
+        \hline
+        \textbf{Pós-condições} & O sistema exibe a lista de demandas disponíveis conforme os critérios definidos. \\
+        \hline
+    \end{tabular}
+    \end{minipage}
+\end{center}
+
+A Tabela~\ref{tab:historia-usuario-h08} apresenta a consulta às demandas pelo docente. Após a ativação de seu cadastro, o professor pode acessar a lista para conhecer as solicitações disponíveis.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+    \centering
+    \captionof{table}{História de usuário H15: cadastro de uma nova demanda}
+    \label{tab:historia-usuario-h15}
+    \begin{tabular}{|p{0.25\linewidth}|p{0.63\linewidth}|}
+        \hline
+        \textbf{Ator envolvido} & Demandante. \\
+        \hline
+        \textbf{Pré-condições} & O demandante está autenticado no sistema. \\
+        \hline
+        \textbf{Pós-condições} & O sistema cria e armazena a demanda, registra a data de criação, publica a solicitação na interface pública dos professores e registra a ação no log de auditoria. \\
+        \hline
+    \end{tabular}
+    \end{minipage}
+\end{center}
+
+A Tabela~\ref{tab:historia-usuario-h15} descreve a origem das solicitações que os professores consultam. Quando o demandante cadastra uma demanda, ela passa a integrar o conjunto de solicitações publicadas.
+
 A imagem \autoref{fig_kanban} exibi o quadro \textit{Kanban} utilizado no desenvolvimento
 do projeto. Como ferramenta visual, foi utilizado o Trello\footnote{\url{https://trello.com/guide}},
 um aplicativo de gerenciamento de projetos.
 
-As atividades necessárias referentes à construção da API foram registradas em um \textit{backlog}. 
-Cada tarefa continha título, descrição, prazo e uma etiqueta de identificação que caracterizava
-a sua prioridade, vermelho para prioridade alta, amarelo para prioridade média e verde para 
-prioridade baixa.
+Seguindo a metodologia adotada no Nexus Tech, as atividades de desenvolvimento da API, 
+incluindo as etapas de construção do sistema de recomendação de demandas,foram registradas
+em um \textit{backlog}. Cada tarefa continha título, descrição, prazo e uma etiqueta 
+de identificação que caracterizava a sua prioridade, vermelho para prioridade alta,
+amarelo para prioridade média e verde para prioridade baixa.
 
 As tarefas cujo desenvolvimento era necessário para o andamento de outras atividades foram 
 classificadas como de prioridade alta, a exemplo do módulo de login e autenticação. 
