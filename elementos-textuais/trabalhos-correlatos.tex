@@ -18,12 +18,41 @@ prontas para utilização em sistemas de recomendação.
 \citeonline{ferreira2023} descreve um sistema de recomendação de publicações acadêmicas. 
 O sistema utiliza dissertações e teses do Programa de Pós-Graduação em Engenharia Elétrica e de 
 Computação da Universidade Federal do Rio Grande do Norte (UFRN). Os dados foram coletados 
-do repositório da universidade por meio de \textit{web scraping} e através de técnicas de \textit{embedding}, 
-são realizadas as recomendações. O autor decidiu por utilizar a API da OpenAI para a geração dos 
-\textit{embeddings} através do modelo \textit{text-embedding-ada-002}, com cobrança por token utilizado.
+do repositório da universidade por meio de \textit{web scraping}. Para gerar recomendações, o autor utilizou a API da OpenAI na geração dos 
+\textit{embeddings} com o modelo \textit{text-embedding-ada-002}, com cobrança por token utilizado.
 
 \citeonline{rosa2023} descreve uma aplicação para auxiliar no registro e no controle de 
 atividades de extensão dos cursos de graduação da Faculdade de Computação da Universidade Federal 
 de Uberlândia (UFU). O estudo detalha a arquitetura da aplicação, 
 as tecnologias e a metodologia utilizadas, sem a implementação de um sistema dedicado
 a recomendar demandas.
+
+A Tabela~\ref{tab:comparacao-correlatos} compara a finalidade e a abordagem de cada proposta.
+
+\begin{center}
+    \begin{minipage}{\linewidth}
+    \centering
+    \captionof{table}{Comparação dos trabalhos correlatos com o Nexus Tech}
+    \label{tab:comparacao-correlatos}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}p{0.32\linewidth} p{0.19\linewidth} p{0.20\linewidth} p{0.24\linewidth}@{}}
+        \hline
+        \textbf{Título do trabalho} & \textbf{Referência} & \textbf{Finalidade} & \textbf{Abordagem} \\
+        \hline
+        Projeto e implementação de uma API REST para sistemas de recomendação & \citeonline{heidemann2023} & Oferecer recomendações a sistemas web. & API REST reutilizável com o \textit{framework} Surprise. \\
+        \hline
+        Sistema de recomendação para trabalhos acadêmicos & \citeonline{ferreira2023} & Recomendar publicações acadêmicas. & Geração de \textit{embeddings} pela API da OpenAI. \\
+        \hline
+        Desenvolvimento de sistema para controle de projeto de extensão & \citeonline{rosa2023} & Acompanhar atividades de extensão. & Aplicação de registro e controle de atividades. \\
+        \hline
+        \imprimirtitulo & Este estudo & Recomendar demandas aos docentes. & Comparação de vetores pela similaridade do cosseno. \\
+        \hline
+    \end{tabular}
+    \par\smallskip
+    Fonte: elaboração própria.
+    \end{minipage}
+\end{center}
+
+Como sintetiza a Tabela~\ref{tab:comparacao-correlatos}, este trabalho aplica a recomendação focado no
+aplicativo Nexus Tech exclusivamente, com o propósito de recomendar atividades de externsão a docentes. 

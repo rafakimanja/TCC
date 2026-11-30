@@ -26,32 +26,6 @@ ao projeto.
 \end{center}
 
 
-O aplicativo já possuía uma implementação em \textit{Dart}\footnote{\url{https://dart.dev/overview}} e 
-\textit{Flutter}\footnote{\url{https://docs.flutter.dev/}}, que permitia testar interações e funcionalidades.
-Nessa versão inicial do sistema, utilizou-se o \textit{Firebase}\footnote{\url{https://firebase.google.com/docs}} 
-como plataforma de serviços \textit{back-end}. Nesta fase, a interface do 
-aplicativo já se encontrava concluída e suas funcionalidades, já estavam decididas 
-sobre o que era necessário em ter.
-
-% ---
-\section{Organização e Desenvolvimento}
-O desenvolvimento do Nexus Tech foi organizado com base em práticas ágeis, inspiradas no Scrum. 
-Essa abordagem organiza o desenvolvimento em ciclos de trabalho e utiliza um \textit{backlog} para 
-registrar as atividades do projeto \cite{conceicaoSilveiraAgeis}.
-
-Para acompanhar visualmente as atividades, utilizou-se um quadro Kanban. 
-Conforme discutido por Conceição e Silveira \cite{conceicaoSilveiraAgeis}, essa abordagem permite visualizar 
-o fluxo de trabalho. No projeto, o quadro foi organizado em quatro etapas: planejamento, 
-desenvolvimento, revisão e entrega.
-
-\begin{figure}[htb]
-	\caption{\label{fig_kanban}Imagem Quadro Kanban}
-	\begin{center}
-	    \includegraphics[scale=0.3]{imagens/captura de tela - quadro kanban.png}
-	\end{center}
-	\legend{Fonte: o autor}
-\end{figure}
-
 A Tabela~\ref{tab:historia-usuario-h01} apresenta a autenticação comum aos três perfis. Após o acesso com a conta Google, a tela inicial depende do papel do usuário no aplicativo.
 
 \begin{center}
@@ -130,7 +104,33 @@ A Tabela~\ref{tab:historia-usuario-h08} apresenta a consulta às demandas pelo d
 
 A Tabela~\ref{tab:historia-usuario-h15} descreve a origem das solicitações que os professores consultam. Quando o demandante cadastra uma demanda, ela passa a integrar o conjunto de solicitações publicadas.
 
-A imagem \autoref{fig_kanban} exibi o quadro \textit{Kanban} utilizado no desenvolvimento
+O aplicativo já possuía uma implementação em \textit{Dart}\footnote{\url{https://dart.dev/overview}} e 
+\textit{Flutter}\footnote{\url{https://docs.flutter.dev/}}, que permitia testar interações e funcionalidades.
+Nessa versão inicial do sistema, utilizou-se o \textit{Firebase}\footnote{\url{https://firebase.google.com/docs}} 
+como plataforma de serviços \textit{back-end}. Nesta fase, a interface do 
+aplicativo já estava concluída e as funcionalidades necessárias já haviam sido definidas. 
+
+
+% ---
+\section{Organização e Desenvolvimento}
+O desenvolvimento do Nexus Tech foi organizado com base em práticas ágeis, inspiradas no Scrum. 
+Essa abordagem organiza o desenvolvimento em ciclos de trabalho e utiliza um \textit{backlog} para 
+registrar as atividades do projeto \cite{conceicaoSilveiraAgeis}.
+
+Para acompanhar visualmente as atividades, utilizou-se um quadro Kanban. 
+Segundo \citeonline{conceicaoSilveiraAgeis}, essa abordagem permite visualizar 
+o fluxo de trabalho. No projeto, o quadro foi organizado em quatro etapas: planejamento, 
+desenvolvimento, revisão e entrega.
+
+\begin{figure}[htb]
+	\caption{\label{fig_kanban}Imagem Quadro Kanban}
+	\begin{center}
+	    \includegraphics[scale=0.3]{imagens/captura de tela - quadro kanban.png}
+	\end{center}
+	\legend{Fonte: o autor}
+\end{figure}
+
+A \autoref{fig_kanban} exibe o quadro \textit{Kanban} utilizado no desenvolvimento
 do projeto. Como ferramenta visual, foi utilizado o Trello\footnote{\url{https://trello.com/guide}},
 um aplicativo de gerenciamento de projetos.
 
@@ -148,7 +148,7 @@ da API foram classificadas como de prioridade baixa, como a elaboração de sua 
 
 Tarefas de maior prioridade foram desenvolvidas primeiro, de modo a reduzir atrasos nas 
 atividades que dependiam de sua conclusão. Após o desenvolvimento, cada tarefa passou por um 
-processo de revisão, na qual eram realizados testes funcionais, para verificar se os 
+processo de revisão no qual eram realizados testes funcionais para verificar se os 
 resultados obtidos correspondiam aos esperados. Para as tarefas prioritárias, também foram 
 utilizados testes automatizados, com o objetivo de verificar a consistência das respostas 
 apresentadas pela API.
@@ -156,13 +156,26 @@ apresentadas pela API.
 Após o desenvolvimento da API, iniciou-se a etapa de testes com usuários. 
 Para disponibilizar a solução, a API foi hospedada em uma VPS, servidor 
 privado, enquanto o aplicativo desenvolvido em \textit{Flutter} foi disponibilizado 
-como uma página web. Por meio da interface, os usuários tem acesso ao sistema e utilizam
+como uma página web. Por meio da interface, os usuários têm acesso ao sistema e utilizam
 as funcionalidades implementadas.
 
-Para a avaliação do sistema, foram selecionados participantes que representam os diferentes 
-perfis de usuário, incluindo uma pessoa de cada tipo de demandante e [quantidade] professores. 
-Após utilizarem o sistema, os participantes responderam a um formulário com perguntas 
-sobre sua experiência de uso. O questionário aplicado está apresentado no Apêndice~\ref{ap:questionario}, 
-e as respostas foram analisadas para identificar dificuldades e possíveis melhorias nas 
-funcionalidades disponibilizadas.
+Para a avaliação do sistema, foram selecionados participantes a fim de atuarem como
+usuários de teste, tanto para o perfil de demandante quanto para o de professor.
+Ao todo, cinco demandantes, todos pessoas físicas, e um professor da área de tecnologia
+utilizaram o sistema. O convite foi feito por contato pessoal. Quem manifestou interesse em participar da
+avaliação recebeu, pelo mesmo canal, os links do aplicativo e do formulário, com a orientação de
+responder ao questionário após utilizar o sistema.
+
+O formulário sobre a experiência de uso dos participantes foi elaborado no \textit{Google Forms}\footnote{\url{https://www.about.google/intl/pt-BR/forms/about/}},
+ferramenta de criação de formulários \textit{online}.
+O questionário aplicado está apresentado no Apêndice~\ref{ap:questionario}, e as respostas foram analisadas
+para identificar dificuldades e possíveis melhorias nas funcionalidades disponibilizadas.
+
+Este trabalho contou com o uso e suporte de ferramentas de inteligência artificial generativa,
+ChatGPT e Codex, para auxiliar na revisão textual, na criação de figuras
+e no desenvolvimento de código. Na revisão do texto, as ferramentas auxiliaram na correção
+gramatical e ortográfica. As figuras foram geradas a partir de instruções definidas pelo autor. Durante
+o desenvolvimento, o apoio abrangeu a revisão de código, criação de testes automatizados e trechos
+específicos, atuando como uma ferramenta de auxílio. A declaração de uso destas ferramentas pode ser
+encontrada no \hyperref[anexo:ia]{Anexo~\ref*{anexo:ia}} deste trabalho.
 % ---

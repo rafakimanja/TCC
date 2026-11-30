@@ -51,6 +51,7 @@
 
 
 \usepackage{customizacoes-ifrs-osorio}
+\usepackage{float}
 
 % ---
 % Pacotes básicos 
@@ -62,6 +63,7 @@
 \usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
 \usepackage{color}				% Controle das cores
 \usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{pdfpages}
 \usepackage[expansion=false]{microtype} % compatibilidade com fontes não escaláveis
 \renewcommand{\ABNTEXchapterfont}{\fontfamily{ptm}\fontseries{sbc}\selectfont}
 % ---
@@ -152,7 +154,7 @@
 % ---
 % Informações de dados para CAPA e FOLHA DE ROSTO
 % ---
-\titulo{Sistema de Recomendação Aplicado ao Aplicativo Nexus Tech}
+\titulo{Sistema de Recomendação Aplicado ao Sistema Nexus Tech}
 \autor{Rafael Lopes Ens}
 \local{Osório}
 \data{2026}
@@ -416,10 +418,9 @@
 % Inicia os anexos
 % ---
 \begin{anexosenv}
+\renewcommand{\thechapter}{\Roman{chapter}}
 
-\include{elementos-pos-textuais/anexos/anexo-a}
-\include{elementos-pos-textuais/anexos/anexo-b}
-\include{elementos-pos-textuais/anexos/anexo-c}
+\include{elementos-pos-textuais/anexos/anexo-I}
 
 \end{anexosenv}
 

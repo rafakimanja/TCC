@@ -11,31 +11,17 @@ permite realizar a integração entre sistemas, disponibilizando dados e serviç
 para que uma aplicação cliente possa utilizá-los. Para isso, suas funcionalidades 
 e os dados de entrada e saída devem ser especificados de forma clara \cite{silva2019}.
 
-% ---
-\section{Organização Arquitetural}
+Em uma API \textit{web} baseada em HTTP, Protocolo de Transferência de Hipertexto,
+a comunicação segue o modelo cliente-servidor. O cliente envia uma requisição que 
+identifica o recurso de interesse por meio de um endereço e indica a operação desejada
+por meio de um método HTTP. O servidor encaminha a requisição ao componente responsável por tratá-la
+e devolve uma resposta com um código de status e, quando pertinente, os dados solicitados.
 
-A API foi desenvolvida utilizando uma arquitetura modular em camadas, 
-na qual as funcionalidades são agrupadas de acordo com suas responsabilidades. 
-As rotas direcionam as requisições aos \textit{handlers}, responsáveis por receber as solicitações 
-e retornar as respostas. Os serviços coordenam as operações e as regras da aplicação, 
-enquanto os repositórios realizam o acesso aos dados armazenados. Além disso, os modelos 
-definem a estrutura das informações utilizadas pelo sistema. Essa organização contribui 
-para a separação de responsabilidades e facilita a manutenção do código.
-
-\begin{figure}[htb]
-	\caption{\label{fig_arquitetura}Representação da Arquitetura do Sistema}
-	\begin{center}
-	    \includegraphics[scale=0.25]{imagens/imagem-arquitetura.png}
-	\end{center}
-	\legend{Fonte: o autor}
-\end{figure}
-\section{JWT}
-% ---
-
-\textit{JSON Web Token} (JWT) é um formato que representa informações, chamadas \textit{claims}, em uma estrutura JSON. 
-É utilizado para transmitir informações entre partes, empregando mecanismos de assinatura 
-ou criptografia. \cite{jones2015}. Foi utilizado tokens JWT para validar 
-usuários autenticados durante as requisições na API.
+Ao receber uma requisição a um recurso protegido, a API precisa identificar o usuário que a enviou.
+Para isso, uma opção é utilizar o \textit{JSON Web Token} (JWT), formato que permite transmitir entre as partes
+um conjunto de declarações, chamadas \textit{claims}, representadas em JSON. Essas declarações podem ser
+protegidas por assinatura ou criptografia \cite{jones2015}. A API verifica o token apresentado pelo aplicativo
+para identificar o usuário autenticado.
 
 % ---
 
@@ -51,7 +37,7 @@ ou expressá-las indiretamente por meio de interações com os itens.
 A forma de estimar esse interesse varia conforme a técnica adotada. \citeonline{ojokoh2015}
 distinguem a filtragem colaborativa, a filtragem baseada em conteúdo e as abordagens híbridas.
 Na filtragem colaborativa, sugestões podem ser realizadas por meio de uma análise do histórico
-do usuário, semelhante a de outros usuários, e suas preferências. Na filtragem baseada em conteúdo
+do usuário, em comparação com o histórico e as preferências de outros usuários. Na filtragem baseada em conteúdo,
 a sugestão parte dos gostos definidos pelos próprios usuários. Uma abordagem híbrida pode combinar
 essas duas fontes de informação ao produzir a sugestão.
 
@@ -60,30 +46,30 @@ No Nexus Tech, a recomendação tem como objetivo apresentar aos professores dem
 que o professor declara possuir conhecimentos ou experiência, enquanto as áreas de interesse correspondem 
 aos temas que ele deseja explorar ou nos quais gostaria de atuar. O sistema considera ambos os tipos de área 
 ao identificar demandas compatíveis com o perfil do professor, mas atribui pesos distintos a cada um. 
-Essa prática permite representar a importântica de cada área no processo de uma recomendação \cite{jesus2017}.
+Essa prática permite representar a importância de cada área no processo de uma recomendação \cite{jesus2017}.
 
-Para o projeto foi optado pela técnica da filtragem baseada em conteúdo, onde, cruzamos as informações
-das áreas do professores com os dados das demandas preenchidas pelos usuários. Para garantir que as 
+O projeto adotou a filtragem baseada em conteúdo para comparar as informações
+das áreas dos professores com os dados das demandas preenchidas pelos usuários. Para garantir que as 
 informações contenham significado e contexto semelhantes, foi adotada a busca semântica, que nos permite 
-identificar conteúdos relacionados mesmo quando não apresentam  exatamente os mesmos termos \cite{elastic2023}.
+identificar conteúdos relacionados mesmo quando não apresentam exatamente os mesmos termos \cite{elastic2023}.
 
 Uma das formas de realizar essa comparação é por meio de \textit{embeddings},
 representações numéricas de dados como palavras, frases ou documentos, em forma de vetores. Essas 
 representações permitem comparar informações textuais em tarefas de busca e recomendação \cite{ribeiro2025}.
-Eles que podem expressar as relações semânticas e, nos permite realizar as comparações das áreas dos professores
-com o conteúdo descrito de uma demanda. 
+Esses vetores expressam relações semânticas e permitem comparar as áreas dos professores
+com o conteúdo de uma demanda. 
 
-No sistema desenvolvido, foi utilizado o modelo de \textit{Large Language Model} (LLM), ou Modelo de Linguagem Grande,
-\textit{mxbai-embed-large} ferramenta de uso local capaz de transformar textos em \textit{embeddings} \cite{mixedbreadEmbedLarge}.
+Para gerar essas representações, o sistema utiliza o modelo
+\textit{mxbai-embed-large}, uma ferramenta de uso local capaz de transformar textos em \textit{embeddings} \cite{mixedbreadEmbedLarge}.
 
 \begin{figure}[htb]
-	\caption{\label{fig_embedding}Exemplo Conversão \textit{Embedding}}
+	\caption{\label{fig_embedding}Exemplo de conversão de uma palavra em um \textit{embedding}}
 	\begin{center}
 	    \includegraphics[scale=0.2]{imagens/representacao-embedding.png}
 	\end{center}
-	\legend{Fonte: o autor}
+	\legend{Fonte: elaborado pelo autor (2026)}
 \end{figure}
-\section{JWT}
+
 
 A \autoref{fig_embedding} exemplifica a conversão da palavra “Educação” em um vetor numérico com valores ilustrativos.
 
@@ -100,3 +86,10 @@ entre as representações \cite{soares2017}.
     \mathrm{sim}_{\cos}(d, a) = \frac{d \cdot a}{\|d\|\,\|a\|}
 \end{equation}
 }
+
+Na Equação~\ref{eq:similaridade-cosseno}, $d$ e $a$ representam os dois vetores comparados, 
+e $\mathrm{sim}_{\cos}(d,a)$ indica a similaridade do cosseno entre eles. No numerador, $d \cdot a$ 
+é o produto escalar, calculado pela soma dos produtos das componentes correspondentes dos vetores. 
+No denominador, $\|d\|$ e $\|a\|$ são as normas euclidianas de $d$ e $a$, ou seja, seus comprimentos.
+Para vetores de comprimento diferente de zero, dividir o produto escalar pelo produto dessas normas
+fornece o cosseno do ângulo entre os vetores, independentemente de seus comprimentos.

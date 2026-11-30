@@ -1,4 +1,7 @@
 \chapter{Desenvolvimento}
+Este capítulo apresenta a implementação da API do Nexus Tech, inicialmente, são descritas a estrutura do banco de dados,
+a arquitetura da API e suas principais funcionalidades. Em seguida, explica-se como o sistema compara afinidades
+entre as demandas cadastradas e os professores, encaminhando recomendações por meio de notificações no aplicativo.
 
 \section{Banco de Dados}
 % ---
@@ -17,7 +20,7 @@ que permite armazenar e comparar as representações vetoriais das demandas e da
 	\begin{center}
 	    \includegraphics[scale=0.2]{imagens/modelo-relacional-simplificado.png}
 	\end{center}
-	\legend{Fonte: o autor}
+	\legend{Fonte: elaborado pelo autor (2026)}
 \end{figure}
 
 A \autoref{fig_database} apresenta um modelo relacional simplificado do banco de dados, 
@@ -25,16 +28,28 @@ apresentado algumas das principais tabelas que fazem parte do sistema.
 % ---
 \section{API}
 % ---
-A API do projeto foi pensada exclusivamente para a comunicação entre o aplicativo e seus serviços, 
-por meio dela são disponibilizadas funcionalidades relacionadas a autenticação, controle de usuários, 
-persistência de dados, recomendações, notificações, dentre outras funcionalidades disponibilizadas para 
-o sistema.
+A API foi desenvolvida para a comunicação entre o aplicativo e seus serviços. Ela oferece recursos de autenticação, controle de usuários, persistência de dados, recomendações e notificações.
 
-No desenvolvimento foram utilizados a linguagem de programação \textit{Go}\footnote{\url{https://go.dev/doc}}, 
+No desenvolvimento, foi utilizada a linguagem de programação \textit{Go}\footnote{\url{https://go.dev/doc}}, 
 em conjunto com o \textit{framework Gin}\footnote{\url{https://gin-gonic.com/en/docs}}. 
-O \textit{Gin} foi empregado na definição de rotas e no tratamento das requisições HTTP. Foi abordado 
-o uso de uma arquitetura modular em camadas, onde cada módulo é responsável por uma entidade do banco de dados e
-cada camada é atribuída a uma única responsabilidade.
+O \textit{Gin} foi aplicado na definição de rotas e no tratamento das requisições HTTP.
+
+Foi empregado uma arquitetura modular em camadas na construção da API, 
+na qual, as funcionalidades são agrupadas de acordo com suas responsabilidades. 
+As rotas direcionam as requisições aos \textit{handlers}, responsáveis por receber as solicitações 
+e retornar as respostas. Os serviços coordenam as operações e as regras da aplicação, 
+enquanto os repositórios realizam o acesso aos dados armazenados. Além disso, os modelos 
+definem a estrutura das informações utilizadas pelo sistema. Essa organização contribui 
+para a separação de responsabilidades e facilita a manutenção do código. A Figura~\ref{fig_arquitetura} 
+ilustra essa organização.
+
+\begin{figure}[htb]
+	\caption{\label{fig_arquitetura}Representação da Arquitetura do Sistema}
+	\begin{center}
+	    \includegraphics[scale=0.25]{imagens/imagem-arquitetura.png}
+	\end{center}
+	\legend{Fonte: elaborado pelo autor (2026)}
+\end{figure}
 
 Afim de atender o correto funcionamento de determinados módulos, como o de recomendação e notificações,
 testes automatizados foram realizados.
@@ -53,14 +68,14 @@ a autenticação via \textit{e-mail}, o aplicativo envia à API o \textit{Google
 única da conta Google do usuário. Tal identificador, por sua vez, é validado antes da criação ou \textit{login} da conta.
 
 No momento em que a aplicação registra o \textit{Google\_id} do cliente como válido, o usuário é direcionado
-para a página corresponde ao seu perfil de usuário. Internamente, a aplicação verifica o endereço de
+para a página correspondente ao seu perfil de usuário. Internamente, a aplicação verifica o endereço de
 \textit{e-mail} do usuário; caso ele termine com \textbf{@gmail.com}, o usuário é enquadrado na categoria ``demandante'';
-caso o \textit{e-mail} do usuário terminei com o domínio de \textit{e-mail} registrado para professores do 
+caso o \textit{e-mail} do usuário termine com o domínio de \textit{e-mail} registrado para professores do 
 IFRS - campus Osório, o usuário é enquadrado na categoria ``professor''. Para ser considerado um usuário de categoria
-``administrador'' é necessário adicionar seu endereço de \textit{e-mail} dentro da aplicação, através de variaveis de
+``administrador'', é necessário adicionar seu endereço de \textit{e-mail} dentro da aplicação, através de variáveis de
 ambiente, um arquivo dentro da aplicação que contém informações que não são acessíveis de maneira externa.
 
-Após o processo inicial, a aplicação gera uma \textit{token}, uma espécie de chave digital, no padrão \textit{JWT}, 
+Após o processo inicial, a aplicação gera um \textit{token}, uma espécie de chave digital, no padrão \textit{JWT}, 
 utilizado nas requisições de rotas protegidas. Este \textit{token} contém informações importantes em campos 
 determinados:
 \begin{itemize}
@@ -82,7 +97,7 @@ token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 \end{lstlisting}
 
 Por fim, este token é assinado criptograficamente para garantir que nenhuma informação seja exposta indevidamente. 
-A cada requisição, é realizado uma nova verificação e a situação da conta é consultada. As permissões também consideram 
+A cada requisição, é realizada uma nova verificação e a situação da conta é consultada. As permissões também consideram 
 as regras de acesso aos recursos solicitados de acordo com o perfil do usuário.
 
 % ---
@@ -96,12 +111,12 @@ descrever APIs em um formato que pode ser processado por ferramentas e utilizado
 por meio da qual é possível consultar e realizar requisições às rotas. A especificação utilizada pela interface 
 está disponível no endereço \textbf{/openapi.json}.
 
-\begin{figure}[htb]
+\begin{figure}[H]
 	\caption{\label{fig_docs} Interface Visual Documentação}
 	\begin{center}
 	    \includegraphics[scale=0.3]{imagens/imagem-docs.png}
 	\end{center}
-	\legend{Fonte: o autor}
+	\legend{Fonte: elaborado pelo autor (2026)}
 \end{figure}
 
 \autoref{fig_docs} mostra uma captura de tela da interface visual da documentação da API.
@@ -111,7 +126,7 @@ está disponível no endereço \textbf{/openapi.json}.
 
 O sistema de recomendação foi desenvolvido para apresentar aos professores demandas relacionadas às suas áreas técnicas 
 e de interesse. Para isso, utilizou-se uma abordagem de busca semântica, que permite comparar informações considerando 
-relações de significado. Para a comparação, foram utilizadas o título juntamente com a descrição da demanda, 
+relações de significado. Para a comparação, foram utilizados o título e a descrição da demanda, 
 além das áreas cadastradas pelos professores, tanto as de interesse quanto as técnicas.
 
 Dentro deste contexto, a área técnica corresponde ao campo em que o professor possui conhecimentos 
@@ -175,18 +190,18 @@ da similaridade na comparação. Com pesos iguais, a pontuação depende apenas 
 apresentar uma similaridade maior para superar a pontuação da área técnica.
 
 Para avaliar os pesos definidos, foram realizadas simulações com valores de teste e diferentes 
-combinações de pesos . A escolha dos valores de  0,8 e 0,5, foram considerados adequados ao objetivo
+combinações de pesos. Os valores de 0,8 e 0,5 foram considerados adequados ao objetivo
 inicial do sistema. Neste cenário, uma área de interesse é capaz de superar uma área técnica quando 
 sua similaridade com a demanda é superior a 1,6 vezes.
 
 \begin{figure}[htb]
-	\caption{\label{fig_recomendacao} Fluxo Sistema Recomendação}
+	\caption{\label{fig_recomendacao} Fluxo do sistema de recomendação}
 	\begin{center}
 	    \includegraphics[scale=0.22]{imagens/modelagem-sistema-recomendacao.png}
 	\end{center}
-	\legend{Fonte: o autor}
+	\legend{Fonte: elaborado pelo autor (2026)}
 \end{figure}
 
-Na \autoref{fig_recomendacao} é apresentado uma ilustração de todos os
+Na \autoref{fig_recomendacao} é apresentada uma ilustração de todos os
 processos realizados pelo sistema de recomendação.
 % ---
